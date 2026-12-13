@@ -284,7 +284,7 @@ aside.notes{display:none}
    <div class="card f"><span class="tag">③ Average shift over time</span><span class="sm">The shift \(b_c\) points along the <b>noise average</b> \(\bar{\epsilon}\), for <b>every task</b>. The task only sets the length \(s_c\). → <b>Obs 1</b></span>
     <div class="eq" style="font-size:25px">\(\mathbb{E}[\,b_c\mid\bar{\epsilon}\,]=s_c\,\bar{\epsilon},\quad s_c>0\)</div></div>
    <div class="card f"><span class="tag">④ Flip the noise</span><span class="sm">\(-\epsilon\) gives \(-\bar{\epsilon}\), so the shift <b>flips</b>. → <b>Obs 2</b></span></div>
-   <p class="xs mute" style="margin:0">Full derivation: backup slides, or paper Sec. 3.3 + Appendix A.</p>
+   <p class="xs mute" style="margin:0">Full derivation: paper Sec. 3.3 + Appendix A.</p>
   </div>
   <div class="col" style="flex:1.05;gap:10px;min-height:0">
    <div class="thc" style="flex:1"><canvas id="thCc"></canvas></div>
@@ -518,41 +518,6 @@ aside.notes{display:none}
  <aside class="notes">以上是我的報告，謝謝大家，歡迎提問。</aside>
 </section>
 
-<!-- ============ BACKUP: full derivation ============ -->
-<section class="slide" data-hook="thA" data-title="Theory ①" style="--sm:22px">
- <p class="kick">Backup · full derivation ①</p><h2>Why? ① Generated action = average + <span class="hi">smoothed noise</span></h2>
- <div class="row thr" style="gap:30px">
-  <div class="col ths" style="flex:1;gap:10px;justify-content:center">
-   <div class="card"><span class="tag">① Assume</span><span class="sm">Good actions are Gaussian around an <b>average</b>. Steps move <b>together</b> over time. (Eq. 3)</span>
-    <div class="eq">\(x_0\mid c\;\sim\;\mathcal{N}(\mu_c,\;\Sigma_c)\qquad \Sigma_c:\ H\times H\)</div></div>
-   <div class="card f"><span class="tag">② Best velocity</span><span class="sm">With Gaussians, the best velocity is just a <b>linear</b> function of \(x\).</span>
-    <div class="eq">\(v^{\star}(x,t)=-\mu_c+A_t\big(x-(1-t)\mu_c\big)\)</div></div>
-   <div class="card f"><span class="tag">③ Solve the ODE</span><span class="sm">Linear ODE → exact solution, starting from \(y_1=\epsilon\).</span>
-    <div class="eq">\(y_t=(1-t)\,\mu_c+C_t^{1/2}\,\epsilon,\qquad C_t=(1-t)^2\Sigma_c+t^2I\)</div></div>
-   <div class="card f"><span class="tag">④ At t = 0</span><span class="sm">The noise is <b>smoothed</b> by \(\Sigma_c^{1/2}\) and added to the average.</span>
-    <div class="eq" style="font-size:27px">\(\boxed{\;y_0=\mu_c+\Sigma_c^{1/2}\,\epsilon\;}\)</div></div>
-  </div>
-  <div class="thc"><canvas id="thAc"></canvas></div>
- </div>
- <aside class="notes">這兩頁是理論推導，我用白話講，每一步只看一條式子。<br>（①）先假設：正確的動作是高斯分佈，有一個平均動作 μc，而且時間步之間會一起動，這由 Σc 描述，這就是論文 Eq. 3。右邊只畫一個動作維度：黑色虛線是平均，綠線是示範動作，都很平滑。<br>（②）flow matching 用 MSE 訓練，最好的速度就是條件期望。在高斯的情況下，它剛好是 x 的線性函數，A_t 是一個只跟 Σc 和 t 有關的矩陣，細節不用管。右邊橘色鋸齒線是起點，純雜訊。<br>（③）速度是線性的，ODE 就可以直接解出來，不用數值積分：y_t = (1−t)μc + C_t^{1/2} ε。右邊動畫就是照這條式子畫：t 從 1 到 0，雜訊被慢慢抹平。<br>（④）t=0 時 C_0 = Σc，得到結論：生成的動作 = 平均 + 被抹平的雜訊。換一個雜訊就是另一條平滑動作（紫色）。重點：雜訊裡的東西會留在動作裡。下一頁看是哪個部分決定方向。</aside>
-</section>
-
-<section class="slide" data-hook="thB" data-title="Theory ②" style="--sm:22px">
- <p class="kick">Backup · full derivation ②</p><h2>Why? ② The <span class="hi">noise average</span> sets the direction</h2>
- <div class="row thr" style="gap:30px">
-  <div class="col ths" style="flex:1;gap:10px;justify-content:center">
-   <div class="card"><span class="tag">① Shift</span><span class="sm">Which way the whole action moves: average of (action − mean) over time. Plug in \(y_0\).</span>
-    <div class="eq">\(b_c(\epsilon)=\tfrac{1}{H}(y_0-\mu_c)^{\top}\mathbf{1}=\tfrac{1}{H}\,\epsilon^{\top}\Sigma_c^{1/2}\mathbf{1}\)</div></div>
-   <div class="card f"><span class="tag">② Fix the noise average \(\bar{\epsilon}\)</span><span class="sm">Then, on average, <b>every step</b> of the noise equals \(\bar{\epsilon}\).</span>
-    <div class="eq">\(\mathbb{E}[\epsilon\mid\bar{\epsilon}]=\mathbf{1}\bar{\epsilon}^{\top}\)</div></div>
-   <div class="card f"><span class="tag">③ Plug in</span><span class="sm">The shift points along \(\bar{\epsilon}\). The task only sets the length \(s_c\). → <b>Obs 1</b></span>
-    <div class="eq" style="font-size:27px">\(\boxed{\;\mathbb{E}[\,b_c\mid\bar{\epsilon}\,]=s_c\,\bar{\epsilon}\;}\quad s_c>0\)</div></div>
-   <div class="card f"><span class="tag">④ Flip the noise</span><span class="sm">\(-\epsilon\) gives \(-\bar{\epsilon}\), so the shift <b>flips</b>. → <b>Obs 2</b></span></div>
-  </div>
-  <div class="thc"><canvas id="thBc"></canvas></div>
- </div>
- <aside class="notes">（①）先定義「偏移」：生成的動作減掉平均，再對時間取平均，就是整段動作往哪邊偏。把上一頁的 y0 代進去，μc 消掉，剩下 εᵀΣc^{1/2}1 除以 H。右邊原點是平均動作，橘色星星是雜訊的時間平均 ε-bar，紫色箭頭是這個雜訊造成的偏移。<br>（②）把 ε-bar 固定住。雜訊每個元素都是獨立同分佈，所以只知道平均的話，每一步的期望值都等於 ε-bar，寫成 1 ε-bar 轉置。右邊是很多個平均相同的雜訊，偏移會散開，但平均落在 ε-bar 這條線上。<br>（③）代進去得到：偏移的期望值 = s_c 乘 ε-bar，s_c 是大於 0 的數。方向只看 ε-bar，任務只決定長度，這就是觀察一。右邊三個任務，方向一樣、長度不同。<br>（④）雜訊取負號，ε-bar 跟著變號，偏移反過來，這就是觀察二。<br>如果被問：s_c = 1ᵀΣc^{1/2}1 / H，衡量「所有時間步一起動」這個模式被放大多少，動作越平滑越大，最大是根號 H。</aside>
-</section>
 
 </div>
 <div id="pv"></div>
@@ -745,28 +710,6 @@ H.matrix={enter(s){const el=s.querySelector("#mx");if(el._b)return;el._b=1;let s
  const mix=(a,b,u)=>{const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),A=h(a),Bc=h(b);return`rgb(${A.map((v,i)=>Math.round(v+(Bc[i]-v)*u))})`};
  const arrow=(c,a,b,col,w,al)=>{if(al<.01)return;const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(L<2)return;const ux=dx/L,uy=dy/L,h=Math.min(16,L*.45);c.globalAlpha=al;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.lineCap="round";c.beginPath();c.moveTo(...a);c.lineTo(b[0]-ux*h*.8,b[1]-uy*h*.8);c.stroke();c.beginPath();c.moveTo(...b);c.lineTo(b[0]-ux*h-uy*h*.5,b[1]-uy*h+ux*h*.5);c.lineTo(b[0]-ux*h+uy*h*.5,b[1]-uy*h-ux*h*.5);c.closePath();c.fill()};
 
- /* ---- A: noise -> action, y_t=(1-t)mu + C_t^{1/2} eps ---- */
- {const H=10,Sg=kern(H,2.2,.75),[L,V]=eig(Sg),mu=[...Array(H)].map((_,i)=>1.25*Math.sin(Math.PI*(i+.6)/H*1.15)-.35);
-  const Ct12=t=>fn(L,V,l=>Math.sqrt((1-t)**2*l+t*t)),S12=fn(L,V,Math.sqrt);
-  sd=21;const eps=[...Array(H)].map(gs),eps2=[...Array(H)].map(gs),demos=[...Array(7)].map(()=>{const z=[...Array(H)].map(gs);return mv(S12,z).map((v,i)=>v+mu[i])});
-  const yt=(e,t)=>mv(Ct12(t),e).map((v,i)=>v+(1-t)*mu[i]),Y0=yt(eps,0),Y02=yt(eps2,0);
-  const st=mk("thAc",(st,c,now)=>{const{W,Hh,A}=st,px=i=>70+i/(H-1)*(W-110),py=v=>Hh*.5-v*Hh*.13,P=a=>a.map((v,i)=>[px(i),py(v)]);
-   c.globalAlpha=1;c.strokeStyle="#dfe9e6";c.lineWidth=1.5;for(let i=0;i<H;i++){c.beginPath();c.moveTo(px(i),Hh*.1);c.lineTo(px(i),Hh*.88);c.stroke()}
-   c.beginPath();c.moveTo(60,py(0));c.lineTo(W-30,py(0));c.strokeStyle="#c3d3cf";c.stroke();
-   for(let i=0;i<H;i++)txt(c,String(i+1),px(i),Hh*.92,MU,15,500,"center");txt(c,"time step (H = 10)",W/2,Hh*.97,MU,16,600,"center");txt(c,"one action dim",14,Hh*.06,MU,16,600,"left");
-   demos.forEach(d=>poly(c,P(d),G,2,.45*A.demo));poly(c,P(mu),INK,3,A.mu,[9,7]);
-   // morph
-   const pr=st.k>=3?1:st.k>=2?cl((now-st.TS[2]-300)/3200):0,t=st.k>=2?1-ease(pr):1;
-   if(st.k>=2)[.75,.5,.25].forEach(g=>{if(t<=g)poly(c,P(yt(eps,g)),mix(O,B,1-g),1.6,.35*A.eps)});
-   const cur=yt(eps,t),col=mix(O,B,1-t);poly(c,P(cur),col,3.5,A.eps);dots(c,P(cur),col,5,A.eps);
-   if(A.eps2>.01){const P2=P(Y02);poly(c,P(eps2),O,1.5,.35*A.eps2,[4,5]);poly(c,P2,"#7a5af0",3.5,A.eps2);dots(c,P2,"#7a5af0",5,A.eps2)}
-   // legend
-   let ly=Hh*.06;const lg=(col,s,a,dash)=>{if(a<.05)return;poly(c,[[W-250,ly],[W-215,ly]],col,3,a,dash);txt(c,s,W-205,ly,col==INK?INK:col,16,600,"left",a);ly+=24};
-   lg(INK,"mean μc",A.mu,[6,5]);lg(G,"demos ~ N(μc, Σc)",A.demo);lg(col,st.k>=2?`y_t   (t = ${t.toFixed(2)})`:"y₁ = ε  (noise)",A.eps);lg("#7a5af0","another noise → y₀",A.eps2)});
-  st.T={mu:()=>1,demo:k=>k<2?1:.6,eps:k=>k>=1?1:0,eps2:k=>k>=3?1:0};
-  const hlthA=n=>{[...document.querySelectorAll('[data-hook=thA] .ths .card')].forEach((c,i)=>{c.classList.toggle('cur',i==n);c.classList.toggle('past',i<n)})};
-  HK.thA={enter(){st.start();st.set(step);hlthA(step)},step(n){st.set(n);hlthA(n)},leave(){st.stop()},resize(){st.resize()}}}
-
  /* ---- B: bias = s_c * ebar ---- */
  const mkBias=(cid,hk,mp)=>{const H=10,tasks=[[.5,"#2468e8","task A"],[1.6,"#7a5af0","task B"],[4,"#0d8a70","task C"]].map(([ell,col,n])=>{const[L,V]=eig(kern(H,ell,1)),S=fn(L,V,Math.sqrt),w=S.map(r=>r.reduce((a,b)=>a+b,0)),s=w.reduce((a,b)=>a+b,0)/H;return{w,s,col,n}});
   const eb=[.44,.26];sd=77;const samp=()=>{const z=[...Array(H)].map(()=>[gs(),gs()]),m=[0,1].map(d=>z.reduce((a,r)=>a+r[d],0)/H);return z.map(r=>[r[0]-m[0]+eb[0],r[1]-m[1]+eb[1]])};
@@ -793,7 +736,7 @@ H.matrix={enter(s){const el=s.querySelector("#mx");if(el._b)return;el._b=1;let s
   st.T={one:k=>k<1?1:0,sc:k=>k==1?1:0,line:k=>k>=1?1:0,tk:k=>k>=2?1:0};
   const hl=n=>{[...document.querySelectorAll(`[data-hook=${hk}] .ths .card`)].forEach((c,i)=>{c.classList.toggle('cur',i==n);c.classList.toggle('past',i<n)})};
   HK[hk]={enter(){st.start();st.set(mp(step));hl(step)},step(n){st.set(mp(n));hl(n)},leave(){st.stop()},resize(){st.resize()}}};
- mkBias("thBc","thB",n=>n);mkBias("thCc","thC",n=>[0,0,2,3][n]??3);
+ mkBias("thCc","thC",n=>[0,0,2,3][n]??3);
 }
 
 /* ================= presenter view ================= */

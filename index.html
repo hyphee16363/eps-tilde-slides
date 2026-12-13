@@ -113,6 +113,19 @@ body.pv{overflow:auto;background:#0f1f1c;color:#e9f5f2}body.pv #deck{display:non
 .thr .card.f{opacity:.0}.thr .card.f.vis{opacity:1}
 .ths .card{transition:opacity .4s,border-color .4s,box-shadow .4s}.ths .card.past,.thr .ths .card.f.vis.past{opacity:.42}.ths .card.cur{border-color:var(--mint);box-shadow:0 4px 16px #0b5c4a1c}
 .sym{flex:none;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;background:#f6faf9;border:1.5px solid var(--line);border-radius:14px;padding:10px 18px;font-size:17px;line-height:1.3;align-items:baseline}.sym>b{grid-column:1/-1;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--deep)}.sym>div:nth-child(even){text-align:right;font-size:19px}
+#mx{flex:none}.mxc{font-size:21px;text-align:center;margin:-4px 0 12px}
+.mxw{display:flex;align-items:center;justify-content:center;gap:22px}
+.mxg{display:grid;grid-template-columns:64px repeat(10,42px);gap:3px;align-items:center}
+.mxg .h,.mxb .h{font:16px var(--s);color:var(--mute);text-align:center;height:22px;line-height:22px}
+.mxg .mxs{font:700 20px var(--s);color:var(--ink);text-align:right;padding-right:6px}.mxg .mxs.neg{color:#c0392b}
+.mxg .rl{font:18px var(--s);color:var(--mute);text-align:right;padding-right:8px}
+.mxg i,.mxb i{width:42px;height:42px;border-radius:5px;display:block;transition:background .6s,opacity .4s,transform .4s,outline-color .3s;outline:3px solid transparent;outline-offset:-1px}
+.mxg i.sw{outline-color:#0f312b}
+.mxb{display:grid;grid-template-columns:84px;gap:3px}.mxb i{width:84px;display:flex;align-items:center;justify-content:center;font:700 18px var(--s);color:#fff}.mxb i.lt{color:var(--ink)}
+.mxa{font:18px var(--s);color:var(--mute);text-align:center;opacity:0;transition:opacity .5s}.mxa.on{opacity:1}
+.mxn{width:200px;font:600 20px/1.35 var(--s);color:var(--deep);opacity:0;transition:opacity .4s}.mxn.on{opacity:1}
+.mxl{display:flex;justify-content:center;gap:22px;font-size:17px;margin-top:8px;color:var(--ink)}.mxl i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.mxe{margin:10px 0 0}
 aside.notes{display:none}
 #help{position:fixed;right:14px;bottom:12px;color:#ffffff55;font:13px var(--s);pointer-events:none}
 @media print{@page{size:1600px 900px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#deck{position:static;transform:none!important;width:1600px;height:auto}
@@ -256,16 +269,17 @@ aside.notes{display:none}
 </section>
 
 <!-- ============ 6. HYPOTHESIS ============ -->
-<section class="slide" data-hook="matrix" data-title="Hypothesis" style="--sm:23px">
+<section class="slide" data-hook="matrix" data-title="Hypothesis" style="--sm:21px">
  <p class="kick">Analysis</p><h2>Guess: the <span class="hi">average of the noise over time</span> sets the direction</h2>
- <div class="mx" id="mx"></div>
- <div class="eq" style="margin-top:22px">\(\bar{\epsilon} = \frac{1}{H}\,\epsilon^{\top}\mathbf{1} \in \mathbb{R}^{d}\) <span class="eqt">average over the \(H\) time steps</span></div>
- <div class="row" style="flex:none;gap:26px;margin-top:16px">
-  <div class="card col f"><b>Same for every task</b><span class="sm">It only depends on the noise. → explains Obs 1.</span></div>
-  <div class="card col f"><b>Flips sign with \(-\epsilon\)</b><span class="sm">Flip the noise, the average flips too. → explains Obs 2.</span></div>
-  <div class="card col f"><b>Not zero</b><span class="sm">Averaging only 10 random numbers rarely gives 0 (typical size ≈ 0.32).</span></div>
+ <p class="mxc">\(\epsilon\sim\mathcal{N}(0,I)\): the noise drawn before each action chunk (start point \(y_1=\epsilon\), page 3). <b>One random number per time step × action dim.</b></p>
+ <div id="mx"></div>
+ <div class="eq f mxe">\(\bar{\epsilon} = \frac{1}{H}\,\epsilon^{\top}\mathbf{1} \in \mathbb{R}^{d}\)<span class="eqt">= average each row over the \(H=10\) steps</span></div>
+ <div class="row" style="flex:none;gap:22px;margin-top:10px">
+  <div class="card col f"><b>Same for every task</b><span class="sm">\(\bar{\epsilon}\) uses only the noise, not the image or instruction. → explains Obs 1.</span></div>
+  <div class="card col f"><b>Flips sign with \(-\epsilon\)</b><span class="sm">Flip every block, and the average flips too. → explains Obs 2.</span></div>
+  <div class="card col f"><b>Not zero</b><span class="sm">An average of only 10 random numbers is rarely 0 (typical size ≈ \(1/\sqrt{10}\) ≈ 0.32).</span></div>
  </div>
- <aside class="notes">雖然雜訊的期望值是零，但任何單一樣本只在 H=10 個時間步上取平均，平均值不會剛好是零，它的標準差是 1 除以根號 H，大約 0.32。這個時間平均向量 ε-bar 不管場景是什麼都一樣，而且雜訊取負號時它也跟著變號，剛好可以解釋前面兩個觀察。所以作者的假設是：雜訊的 temporal mean 決定了偏差的方向。下一頁直接在真實模型上驗證。<br>（如果被問為什麼）論文 3.3 節有一個理論：假設動作是高斯分佈，可以推出偏移的期望值剛好跟雜訊的時間平均成正比，這次沒有放細節，有興趣可以看論文。</aside>
+ <aside class="notes">這頁每按一次右鍵會演示一步。<br>（進入）先說這些格子是什麼、從哪裡來：模型每次要產生一段 action chunk 之前，都會抽一個新的雜訊 ε，從標準高斯分佈抽，也就是第 3 頁 flow matching 的起點 y1 = ε。它是一個表格：橫的是 10 個時間步，直的是動作的維度，x、y、z、三個旋轉和夾爪。每一格就是一個隨機數，橘色是正、藍色是負，顏色越深數字越大。<br>（按一下）接著把每一列沿著時間取平均，得到右邊這一欄，就是 ε-bar，每個動作維度一個數字，代表這個雜訊在這個維度上整體偏正還是偏負。作者猜：就是這一欄決定了動作往哪邊偏。<br>（按一下）第一個性質：ε-bar 只用到雜訊，完全沒用到圖片和指令，所以同一個雜訊換任務，ε-bar 一模一樣，方向也一樣，解釋觀察一。<br>（按一下）第二個性質：把雜訊取負號，每一格都變號，平均也跟著變號，方向就反過來，解釋觀察二。<br>（按一下）第三個性質：雖然雜訊的期望值是 0，但每一列只平均 10 個數，結果通常不會是 0，典型大小大約是 1 除以根號 10，0.32。所以每次抽雜訊都會帶一個隨機但不為零的方向。下一頁直接在真實模型上驗證這個猜測。<br>（如果被問為什麼）論文 3.3 節有一個理論：假設動作是高斯分佈，可以推出偏移的期望值剛好跟雜訊的時間平均成正比。</aside>
 </section>
 
 <!-- ============ 7. THEORY ============ -->
@@ -554,12 +568,27 @@ H.method={step(k){const s=document.querySelector('[data-hook=method]'),hl=s.quer
  const R=+x>60;lab.classList.toggle("r",R);Object.assign(lab.style,{left:(R?+x+ +w:x)+"%",top:y+"%",opacity:1});lab.textContent=(i+1)+". "+ss[i].dataset.t}};
 
 /* noise matrix illustration */
-H.matrix={enter(s){const el=s.querySelector("#mx");if(el._b)return;el._b=1;let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},g=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.2832*rnd());
- const Hh=10,d=6,E=[...Array(d)].map(()=>[...Array(Hh)].map(g)),mu=E.map(r=>r.reduce((a,b)=>a+b,0)/Hh),Et=E.map((r,i)=>r.map(v=>v-mu[i]));
- const col=v=>{const a=Math.min(1,Math.abs(v)/2);return v>0?`rgba(232,89,12,${.12+.8*a})`:`rgba(36,104,232,${.12+.8*a})`},
- G=(Mx,lbl,cols)=>`<div><div class="g" style="grid-template-columns:repeat(${cols},38px)">${Mx.flat().map(v=>`<i style="background:${col(v)}" title="${v.toFixed(2)}"></i>`).join("")}</div><div class="lb">${lbl}</div></div>`;
- el.innerHTML=G(E,"\\(\\epsilon \\in \\mathbb{R}^{d\\times H}\\) &nbsp;(rows: action dims, columns: H = 10 steps)",Hh)+`<span class="eqt" style="font-size:24px">mean over \\(H\\) →</span>`+G(mu.map(v=>[v]),"\\(\\bar{\\epsilon} \\in \\mathbb{R}^{d}\\)",1)+`<span>⇒</span>`+G(Et,"\\(\\widetilde{\\epsilon} = \\epsilon - \\mathbf{1}\\bar{\\epsilon}^{\\top}\\) &nbsp;(TR: every row has mean 0)",Hh);tex(el);
- el.querySelectorAll(".g").forEach(x=>x.style.gridAutoRows="38px")}};
+H.matrix=(()=>{let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},g=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.2832*rnd());
+ const Hh=10,DN=["x","y","z","roll","pitch","yaw","grip"],d=DN.length;let E,mu;
+ for(let t=0;t<200;t++){E=[...Array(d)].map(()=>[...Array(Hh)].map(g));mu=E.map(r=>r.reduce((a,b)=>a+b,0)/Hh);const m=Math.max(...mu.map(Math.abs)),n=Math.min(...mu.map(Math.abs));if(m<.75&&m>.42&&n>.06)break}
+ const col=(v,sc)=>{const a=Math.min(1,Math.abs(v)/sc);return v>=0?`rgba(232,89,12,${.1+.85*a})`:`rgba(36,104,232,${.1+.85*a})`};
+ let el,cells,bars,sign=1,shown=0,kk=-1,timers=[];const clr=()=>{timers.forEach(clearTimeout);timers=[]};
+ function build(s){el=s.querySelector("#mx");let h=`<div class="mxw"><div class="mxg"><span class="h mxs">\\(\\epsilon\\)</span>${[...Array(Hh)].map((_,t)=>`<span class="h">${t+1}</span>`).join("")}`;
+  DN.forEach((n,r)=>{h+=`<span class="rl">${n}</span>`+E[r].map((v,t)=>`<i data-r="${r}" data-t="${t}"></i>`).join("")});
+  h+=`</div><div class="mxa">average<br>each row<br>→</div><div class="mxb"><span class="h">\\(\\bar{\\epsilon}\\)</span>${DN.map((_,r)=>`<i data-r="${r}"></i>`).join("")}</div><div class="mxn"></div></div>
+  <div class="mxl"><span><i style="background:rgba(232,89,12,.8)"></i>positive</span><span><i style="background:rgba(36,104,232,.8)"></i>negative</span><span>darker = larger</span><span class="mute">columns: time steps (\\(H=10\\)) · rows: action dims (\\(d\\))</span></div>`;
+  el.innerHTML=h;tex(el);cells=[...el.querySelectorAll(".mxg i")];bars=[...el.querySelectorAll(".mxb i")]}
+ function paint(){cells.forEach(c=>{const v=sign*E[+c.dataset.r][+c.dataset.t];c.style.background=col(v,2)});
+  bars.forEach((b,r)=>{if(r<shown){const v=sign*mu[r];b.style.background=col(v,.6);b.textContent=(v>=0?"+":"−")+Math.abs(v).toFixed(2);b.classList.toggle("lt",Math.abs(v)<.3)}else{b.style.background="#eef3f2";b.textContent=""}});
+  el.querySelector(".mxs").innerHTML=sign>0?"ε":"−ε";el.querySelector(".mxs").classList.toggle("neg",sign<0)}
+ function note(t){const n=el.querySelector(".mxn");n.innerHTML=t;n.classList.toggle("on",!!t)}
+ function go(k,anim){clr();const prev=kk;kk=k;
+  el.querySelector(".mxa").classList.toggle("on",k>=1);
+  if(k>=1&&prev<1&&anim){shown=0;paint();for(let r=0;r<d;r++)timers.push(setTimeout(()=>{cells.forEach(c=>c.classList.toggle("sw",+c.dataset.r==r));shown=r+1;paint()},350+r*380));timers.push(setTimeout(()=>cells.forEach(c=>c.classList.remove("sw")),350+d*380))}
+  else{cells.forEach(c=>c.classList.remove("sw"));shown=k>=1?d:0}
+  sign=k==3?-1:1;paint();
+  note(k==2?"no image,<br>no instruction:<br>same \\(\\bar{\\epsilon}\\)<br>for every task":k==3?"\\(-\\epsilon\\) → every<br>block flips,<br>so \\(\\bar{\\epsilon}\\) flips":k==4?"rarely 0:<br>typical size<br>≈ 0.32":"");tex(el.querySelector(".mxn"))}
+ return{enter(s){if(!el){build(s);cells.forEach((c,i)=>{c.style.opacity=0;c.style.transform="scale(.4)";setTimeout(()=>{c.style.opacity=1;c.style.transform="none"},80+(+c.dataset.t*60)+(+c.dataset.r*25))})}go(step,false)},step(k){if(el)go(k,true)},leave(){clr()}}})();
 
 /* ================= real-robot charts (from project page) ================= */
 {const D={pi05:[[4,4,3,5],[1,2,2,4],[3,3,3,4],[0,0,0,0],[2,1,0,0],[3,3,4,4],[1,2,2,4],[2,4,2,3],[0,1,3,5],[4,5,5,5]],groot:[[2,1,4,5],[1,4,3,4],[2,2,4,3],[0,0,0,0],[0,0,0,0],[3,2,4,4],[2,3,2,3],[2,2,2,2],[0,2,0,4],[2,3,5,5]]},

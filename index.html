@@ -1,0 +1,799 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ε̃: Does Initial Noise Induce Directional Bias in VLA Models? · Lab Meeting</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='24 -742 471 760'%3E%3Ctext y='0' font-size='700' fill='%231fbd9b'%3Eε%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<style>
+@font-face{font-family:'Google Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/font/google-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Google Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/font/google-sans-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Google Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/font/google-sans-symbols.woff2) format('woff2');unicode-range:U+2190-2199,U+2218-2219,U+2460-24FF,U+25A0-27BF}
+:root{--mint:#1fbd9b;--deep:#0d8a70;--pale:#edfaf7;--line:#cef0e9;--ink:#0f312b;--mute:#4f6863;--warm:#e8590c;--cool:#2468e8;
+ --s:"Google Sans","Segoe UI",Arial,sans-serif;--m:"Cambria Math",Cambria,"STIX Two Math","Latin Modern Math","Times New Roman","DejaVu Serif",serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1f1b}
+body{font:26px/1.45 var(--s);color:var(--ink)}
+#deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:#fff;padding:54px 84px 64px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow:hidden}
+.slide.on{opacity:1;visibility:visible}
+.slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--mint) var(--prog,0%),#e6f3f0 var(--prog,0%))}
+.ft{position:absolute;left:84px;right:84px;bottom:20px;display:flex;justify-content:space-between;font-size:16px;color:#8aa09b;pointer-events:none}
+.kick{font-size:18px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 4px}
+h1,h2,h3{font-weight:600;margin:0;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:46px;line-height:1.15;margin-bottom:26px}h2::after{content:"";display:block;width:56px;height:4px;background:var(--mint);border-radius:2px;margin-top:12px}
+h3{font-size:28px;color:#0e5043;margin-bottom:10px}
+p{margin:0 0 14px}.sm{font-size:var(--sm,21px)}ul{margin:0;padding-left:1.1em}li{margin:6px 0}li::marker{color:var(--mint)}
+b,strong{font-weight:700}.mute{color:var(--mute)}.xs{font-size:17px}.c{text-align:center}
+.hi{color:var(--deep);font-weight:700}.warm{color:var(--warm)}.cool{color:var(--cool)}
+.m{font-family:var(--m);font-style:italic}.mr{font-family:var(--m);font-style:normal}
+.eq{font-size:23px;text-align:center;margin:12px 0;white-space:nowrap}.eq .eqt,.eqt{font:19px var(--s);color:var(--mute);margin-left:18px}.katex{font-size:1.08em}.eq .katex{font-size:1.25em}.mx .lb .katex{font-size:1.2em}
+.eq i{font-style:italic}.eq .bx{border:2px solid var(--mint);border-radius:10px;padding:2px 12px;background:var(--pale)}
+.row{display:flex;gap:44px;flex:1;min-height:0}.col{flex:1;min-width:0;display:flex;flex-direction:column}
+.card{background:var(--pale);border:1.5px solid var(--line);border-radius:18px;padding:22px 26px}
+.card.w{background:#fff;box-shadow:0 8px 28px #0b5c4a14}
+.tag{display:inline-block;font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:99px;background:var(--deep);color:#fff;margin-bottom:10px}
+.tag.g{background:#c4c0b8;color:#0f312b}
+.call{border-left:6px solid var(--mint);background:var(--pale);padding:14px 22px;border-radius:0 14px 14px 0;font-size:24px}
+img.fig{display:block;max-width:100%;max-height:100%;object-fit:contain;margin:0 auto}
+.figbox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.cap{font-size:17px;color:var(--mute);margin-top:8px;text-align:center}
+.f{opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}.f.vis{opacity:1;transform:none}
+.big{font-size:64px;font-weight:700;color:var(--deep);line-height:1.05;font-variant-numeric:tabular-nums}
+.ok{color:#0b9a5c;font-weight:700}.no{color:#e03131;font-weight:700}
+.eps{height:.78em;width:.5em;vertical-align:-.02em;fill:var(--mint)}
+video{display:block;width:100%;border-radius:8px;background:var(--pale)}
+/* tables */
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 7px;text-align:center;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+thead tr:first-child th{border-top:2px solid var(--ink)}thead tr:last-child th{border-bottom:1.5px solid var(--ink)}tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+thead th{font-weight:600}.sp{border-left:1.5px solid var(--line)}tr.grp td{background:#f3f6f5;color:var(--mute);font-style:italic;font-size:.9em;padding:3px 8px}
+tr.us td{background:var(--pale)}tr.us td:first-child{font-weight:700;color:var(--deep)}tr.d td{font-size:.86em;color:#0b9a5c;font-weight:700;padding-top:0}tr.d td.n{color:#c92a2a}
+table.tight td,table.tight th{padding:2px 7px}td.b{font-weight:700}[data-title="Flow matching in VLAs"] .eq{margin:2px 0}[data-title="Flow matching in VLAs"] .card .tag{margin-bottom:4px}table.pw td,table.pw th{padding:16px 10px}td.u{text-decoration:underline;text-underline-offset:3px}.mc{background:#e3f7f1}
+/* tabs, video grids (from project page) */
+.tabs{display:inline-flex;flex-wrap:wrap;background:var(--pale);border-radius:14px;padding:5px;gap:3px}
+.tabs button{border:0;background:none;padding:6px 16px;border-radius:10px;color:var(--mute);cursor:pointer;font:inherit;font-size:19px}
+.tabs button.on{background:#fff;color:var(--deep);font-weight:700;box-shadow:0 1px 4px #0b5c4a22}
+.trow{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;align-items:center}
+.inst{text-align:center;font-size:21px;color:var(--mute);margin:8px 0 0}
+.vg{display:grid;gap:12px;margin-top:10px}.vg>div{font-size:21px;line-height:1.3;text-align:center;min-width:0}.vg video{margin-bottom:5px;border-radius:6px}.vg .us{color:var(--deep);font-weight:700}
+.rr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;margin-top:12px}.rr .vg{margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}.rr .rl{display:grid;place-items:center;font-weight:700;font-size:22px}.rr .rl span{writing-mode:vertical-rl;transform:rotate(180deg)}
+/* method spotlight */
+.fig2{border-radius:14px;overflow:hidden}.in{position:relative}.in img{display:block;width:100%}
+.hl{position:absolute;border:4px solid var(--mint);border-radius:12px;opacity:0;transition:.35s;pointer-events:none;box-shadow:0 0 0 3000px #ffffffb8}
+.lab{position:absolute;margin-left:14px;transform:translateY(-50%);background:var(--deep);color:#fff;font:700 19px var(--s);padding:4px 14px;border-radius:99px;opacity:0;transition:.35s;pointer-events:none;white-space:nowrap}.lab.r{transform:translate(-100%,-50%);margin-left:-14px}
+.st{display:flex;flex-direction:column;gap:18px;font-size:21px;line-height:1.42}
+.s{position:relative;padding-left:52px;transition:opacity .3s}.s::before{content:attr(data-n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;font:700 18px/36px var(--s);text-align:center;background:var(--line);color:var(--deep);transition:.2s}
+.s.on::before{background:var(--deep);color:#fff}.s.on>b:first-child{color:var(--deep)}.s>b:first-child{display:block;font-size:23px}
+.st.dim .s:not(.on){opacity:.42}
+/* toy demo */
+.toy{border:1px solid var(--line);border-radius:20px;padding:20px;background:#fff;box-shadow:0 10px 34px #0b5c4a18;--c:#12a88a}
+.toy .cv{display:grid;grid-template-columns:1fr 1fr;gap:16px}.toy canvas{width:100%;aspect-ratio:1;display:block;background:#f9fdfc;border:1px solid #e9f8f5;border-radius:12px;cursor:pointer}
+.toy .cp{font-size:19px;font-weight:600;margin:0 0 6px}
+.cw{position:relative}#chips{position:absolute;right:8px;top:8px;display:flex}#chips button{border:0;background:none;padding:6px;cursor:pointer;line-height:0}#chips button::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:var(--c);opacity:.35}#chips button[aria-pressed=true]::before{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c)}
+.ct{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:16px;font-size:20px}.ct label{display:flex;align-items:center;gap:12px;flex:1 1 300px}.ct output{font-weight:700;color:var(--c);min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.ct button{border:1.5px solid #bfeadf;background:#fff;border-radius:99px;padding:6px 18px;font:inherit;font-size:19px;cursor:pointer;color:var(--c);font-weight:500}.ct button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.ct input{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(var(--c),var(--c)) 0/var(--p,0%) 100% no-repeat,#e4e8e7;cursor:pointer}
+.ct input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}.ct input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.ro{display:flex;gap:36px;margin-top:14px;font-size:19px;color:var(--mute)}.ro b{display:block;font-size:32px;color:var(--ink);font-variant-numeric:tabular-nums}
+/* rate charts */
+.rate .lg{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;font-size:21px;margin:10px 0 4px}.rate .lg i{display:inline-block;width:15px;height:15px;border-radius:4px;margin-right:7px;vertical-align:-1px}
+.rate .bx{display:grid;grid-template-columns:380fr 560fr;gap:10px}.rate svg{width:100%;display:block}.rate text{font-family:var(--s);fill:var(--ink)}.rate .ct1{font:italic 700 15px var(--s);paint-order:stroke;stroke:#fff;stroke-width:3px}
+/* noise matrix */
+.mx{display:flex;align-items:center;justify-content:center;gap:22px;font-family:var(--m);font-size:34px}
+.mx .g{display:grid;gap:3px}.mx .g i{width:38px;height:38px;border-radius:5px;display:block}
+.mx .lb{font-size:19px;font-family:var(--s);color:var(--mute);text-align:center;margin-top:6px}
+pre{margin:0;background:#0f2a25;color:#d7eee8;border-radius:14px;padding:16px 20px;font:16px/1.5 "JetBrains Mono","Fira Code",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;overflow:hidden}
+pre .k{color:#7dd9c5}pre .cm{color:#7f9c95}pre .h{background:#1fbd9b33;border-radius:4px}
+/* title */
+.t1 h1{font-size:58px;line-height:1.14}.t1 h1 i{font-style:normal;color:var(--mint)}
+.au{font-size:23px;line-height:1.6;margin-top:28px}.au sup{font-size:.6em}
+.af{display:flex;flex-direction:column;gap:6px;font-size:19px;color:var(--mute);margin-top:14px}.af img{vertical-align:middle;margin-right:8px}
+.hero{background:radial-gradient(900px 440px at 12% 0,#e2f6f0 0,#e2f6f000 70%),radial-gradient(900px 480px at 95% 10%,#eef9f6 0,#eef9f600 70%),linear-gradient(#f7fcfb,#fff)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.kpi .card{display:flex;flex-direction:column}
+/* presenter */
+body.pv{overflow:auto;background:#0f1f1c;color:#e9f5f2}body.pv #deck{display:none}
+#pv{display:none;padding:26px 34px;font-size:22px}body.pv #pv{display:block}
+#pv .top{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;color:#9fc4bb}#pv .clk{font-size:40px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+#pv h2{font-size:34px;color:#fff;margin:14px 0 4px}#pv h2::after{display:none}#pv .nt{font-size:26px;line-height:1.75;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",var(--s);margin-top:12px;color:#e9f5f2}#pv .nx{margin-top:22px;color:#9fc4bb;font-size:20px}#pv button{font:inherit;font-size:20px;margin-right:10px;padding:8px 20px;border-radius:10px;border:0;background:#1fbd9b;color:#062b23;cursor:pointer}
+#fmw{position:relative;flex:1;min-height:0;margin-top:-8px}#fmc{position:absolute;inset:0;width:100%;height:100%}
+.fmp{position:absolute;right:0;top:0;bottom:0;width:41%;display:flex;flex-direction:column;justify-content:center;gap:22px}
+#fmw [data-s]{opacity:0;transition:opacity .6s ease,transform .6s ease;transform:translateY(8px)}#fmw [data-s].show{opacity:1;transform:none}
+#fmw .ftr.show.dim{opacity:.3}.fblk{display:flex;flex-direction:column;align-items:center}.fblk .tag{margin-bottom:6px}
+.fgoal{position:absolute;left:0;right:0;top:50%;margin-top:-40px;font-size:32px;font-weight:700;text-align:center;line-height:1.3}
+.fc{font-size:20px;color:var(--mute);text-align:center;margin:2px 0}
+.fmsg{margin-top:16px;background:var(--pale);border:2px solid var(--mint);border-radius:16px;padding:12px 26px;text-align:center;font-size:23px;line-height:1.5}
+#fmrs{margin-top:8px;font:inherit;font-size:17px;border:1.5px solid #bfeadf;background:#fff;color:var(--deep);border-radius:99px;padding:4px 16px;cursor:pointer}#fmrs:hover{background:var(--pale)}
+[data-title="SimplerEnv"] th{padding-top:12px;padding-bottom:12px}[data-title="SimplerEnv"] td{padding-top:30px;padding-bottom:30px}[data-title="SimplerEnv"] .card .sm{--sm:23px}#libt td,#libt th{padding-top:4px;padding-bottom:4px}.obw{position:relative;align-self:center;flex:none;max-width:100%;overflow:hidden;border-radius:10px;line-height:0}.obw img{max-height:450px;max-width:100%;display:block}
+.obx{position:absolute;border:4px solid var(--warm);border-radius:12px;box-shadow:0 0 0 2000px rgba(255,255,255,.62);opacity:0;transition:all .55s cubic-bezier(.3,.7,.2,1);pointer-events:none}.obx.on{opacity:1}
+.ob{transition:border-color .3s,box-shadow .3s}.ob.cur{border-color:var(--warm);box-shadow:0 0 0 2px var(--warm) inset}
+.lgd{display:flex;flex-direction:column;gap:20px}.lgd>div{display:flex;gap:18px;align-items:center;font-size:23px;line-height:1.4}.lgd svg{width:64px;flex:none}
+.thr{min-height:0}.thr .card{padding:10px 20px;display:flex;flex-direction:column}.thr .eq{font-size:20px;margin:4px 0 0}.thr .tag{font-size:14px;margin-bottom:4px;align-self:flex-start;text-transform:none;letter-spacing:.02em}
+.thc{flex:1.05;position:relative;min-height:0;align-self:stretch}.thc canvas{position:absolute;inset:0;width:100%;height:100%}
+.thr .card.f{opacity:.0}.thr .card.f.vis{opacity:1}
+.ths .card{transition:opacity .4s,border-color .4s,box-shadow .4s}.ths .card.past,.thr .ths .card.f.vis.past{opacity:.42}.ths .card.cur{border-color:var(--mint);box-shadow:0 4px 16px #0b5c4a1c}
+aside.notes{display:none}
+#help{position:fixed;right:14px;bottom:12px;color:#ffffff55;font:13px var(--s);pointer-events:none}
+@media print{@page{size:1600px 900px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#deck{position:static;transform:none!important;width:1600px;height:auto}
+ .slide{position:relative;opacity:1!important;visibility:visible!important;width:1600px;height:900px;page-break-after:always;break-after:page}.f{opacity:1!important;transform:none!important}#help{display:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="E" viewBox="24 -742 471 760"><path d="M187 -262.2Q61 -290 61 -372.1Q61 -430.2 120.6 -461.2Q180.2 -492.2 272.9 -492.2Q360.8 -492.2 449.2 -462.9V-362.8H379.9Q354 -440.9 285.2 -440.9Q253.9 -440.9 231 -421.4Q208 -401.9 208 -369.1Q208 -334.5 237.3 -312.7Q266.6 -291 317.9 -291H353V-229H320.8Q268.6 -229 230.2 -207Q191.9 -185.1 191.9 -142.1Q191.9 -105.5 221.2 -83.3Q250.5 -61 289.1 -61Q365.7 -61 439 -118.2L477.1 -75.2Q381.3 7.8 241.2 7.8Q145 7.8 94 -27.3Q43 -62.5 43 -126Q43 -170.4 80.8 -206.1Q118.7 -241.7 187 -257.8ZM34.3 -619.6Q47.8 -640.2 62 -659.9Q76.1 -679.6 88.1 -691.9Q100 -704.2 109.8 -711.4Q119.7 -718.6 129.1 -723.3Q138.5 -728 148.6 -730Q158.6 -732.1 169.3 -732.1Q185.3 -732.1 200.1 -727.6Q214.9 -723.1 229.2 -714.9Q243.6 -706.6 271.1 -687.4Q304.3 -663.1 319.5 -656.2Q334.7 -649.2 350.7 -649.2Q360.1 -649.2 368.4 -651.7Q376.6 -654.1 385.4 -660.5Q394.2 -666.8 402.6 -676.7Q411 -686.5 429.9 -713.6L485.7 -674.6Q458.2 -632 438.1 -609Q418 -586 396.7 -574.1Q375.3 -562.2 349.9 -562.2Q336.3 -562.2 323.6 -565.7Q310.9 -569.2 295.3 -577.2Q279.7 -585.2 248.1 -607.7Q224.7 -624.6 213.8 -631.1Q203 -637.7 192.1 -641.4Q181.2 -645.1 171.4 -645.1Q161.1 -645.1 152.3 -642.4Q143.5 -639.8 134.8 -633.6Q126.2 -627.4 117.4 -617.2Q108.6 -606.9 90.1 -580.7Z"/></symbol></svg>
+<div id="deck">
+
+<!-- ============ 1. TITLE ============ -->
+<section class="slide hero t1" data-hook="title" data-title="Title">
+ <div class="row" style="align-items:center;gap:56px">
+  <div class="col" style="flex:1.45">
+   <h1><svg class="eps" style="height:.9em;width:.58em"><use href="#E"/></svg>: Does Initial Noise Induce <i>Directional Bias</i> in Vision-Language-Action Models?</h1>
+   <div class="au">Junmyeong Lee<sup>1</sup>, Dongmin Shin<sup>1,2</sup>, Wooseok Jeon<sup>1</sup>, JunGyu Lee<sup>1</sup>, Seunghyun Shin<sup>3</sup>, Hae-Gon Jeon<sup>1,†</sup></div>
+   <div class="af">
+    <span><img src="assets/logo/yonsei.png" alt="" style="height:30px"><sup>1</sup>Yonsei University (Visual AI Lab)</span>
+    <span><img src="assets/logo/keti.png" alt="" style="height:18px"><sup>2</sup>Korea Electronics Technology Institute (KETI)</span>
+    <span><img src="assets/logo/gist.png" alt="" style="height:13px"><sup>3</sup>Gwangju Institute of Science and Technology (GIST)</span>
+   </div>
+   <div class="card" style="margin-top:26px;padding:14px 22px;display:flex;gap:40px;align-items:baseline;background:#fff;box-shadow:0 6px 20px #0b5c4a12"><span><span class="xs mute" style="display:block;letter-spacing:.08em;text-transform:uppercase;font-weight:700">Presenter</span><b style="font-size:26px">Phee Hao Yan</b></span><span><span class="xs mute" style="display:block;letter-spacing:.08em;text-transform:uppercase;font-weight:700">Date</span><b style="font-size:26px">2026-12-14</b></span></div>
+   <p class="xs mute" style="margin-top:14px">arXiv 2611.33816 (2026) · june65.github.io/Epsilon-Tilde</p>
+  </div>
+  <div class="col" style="flex:0 0 430px;gap:10px">
+   <div class="vg sg" style="grid-template-columns:1fr;gap:10px;margin:0">
+    <div><video src="assets/real/stack_pi05_base.mp4" muted playsinline preload="auto"></video><span>π<sub>0.5</sub> baseline <span class="no">✗</span></span></div>
+    <div><video src="assets/real/stack_pi05_ours.mp4" muted playsinline preload="auto"></video><span class="us">π<sub>0.5</sub> + AC + TR (ours) <span class="ok">✓</span></span></div>
+   </div>
+   <p class="xs mute c" style="margin:0">“Stack the cubes” · real robot · 2× speed</p>
+  </div>
+ </div>
+ <aside class="notes">今天要報告的論文問了一個很簡單的問題：flow-based 的 VLA 在生成動作時會先抽一個初始雜訊，這個雜訊會不會有系統性地把機器人往某個方向推？答案是會，而且修正方法幾乎不用額外成本。右邊是同一個 π0.5 policy 在疊方塊：上面是 baseline，下面是加上他們修正後的版本。</aside>
+</section>
+
+<!-- ============ BG-1. WHAT IS A VLA ============ -->
+<section class="slide" data-title="What is a VLA?" style="--sm:22px">
+ <p class="kick">Background ①</p><h2>What is a Vision-Language-Action model (VLA)?</h2>
+ <div class="row" style="gap:40px">
+  <div class="col" style="flex:1.15;justify-content:center;gap:14px">
+   <svg viewBox="0 0 760 400" style="width:100%">
+    <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f6863"/></marker></defs>
+    <g font-family="Google Sans,Arial" font-size="20" text-anchor="middle">
+     <rect x="10" y="20" width="200" height="62" rx="12" fill="#f3f6f5" stroke="#cfdcd8"/><text x="110" y="57">Camera images</text>
+     <rect x="10" y="98" width="200" height="62" rx="12" fill="#f3f6f5" stroke="#cfdcd8"/><text x="110" y="135">Robot state</text>
+     <rect x="10" y="176" width="200" height="62" rx="12" fill="#f3f6f5" stroke="#cfdcd8"/><text x="110" y="204" font-size="17">“Put the fruits</text><text x="110" y="225" font-size="17">in the basket”</text>
+     <path d="M210 51L262 110M210 129L262 129M210 207L262 148" stroke="#4f6863" stroke-width="2" marker-end="url(#ar1)" fill="none"/>
+     <rect x="266" y="78" width="190" height="104" rx="14" fill="#fff" stroke="#0f312b" stroke-width="1.6"/><text x="361" y="122" font-weight="700">VLM backbone</text><text x="361" y="150" font-size="16" fill="#4f6863">(pretrained on web data)</text>
+     <path d="M456 130L506 130" stroke="#4f6863" stroke-width="2" marker-end="url(#ar1)"/>
+     <rect x="510" y="84" width="150" height="92" rx="14" fill="#edfaf7" stroke="#0d8a70" stroke-width="2"/><text x="585" y="124" font-weight="700" fill="#0d8a70">Action</text><text x="585" y="150" font-weight="700" fill="#0d8a70">head</text>
+     <path d="M660 130L700 130L700 250" stroke="#4f6863" stroke-width="2" marker-end="url(#ar1)" fill="none"/>
+     <rect x="560" y="256" width="190" height="64" rx="12" fill="#fff" stroke="#0d8a70" stroke-width="1.5"/><text x="655" y="284" font-size="18">action chunk</text><text x="655" y="306" font-size="16" fill="#4f6863">next H steps</text>
+     <path d="M560 288L430 288" stroke="#4f6863" stroke-width="2" marker-end="url(#ar1)"/>
+     <rect x="290" y="256" width="136" height="64" rx="12" fill="#f3f6f5" stroke="#cfdcd8"/><text x="358" y="295">Robot</text>
+     <path d="M290 288Q110 300 110 244" stroke="#4f6863" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar1)" fill="none"/>
+     <text x="190" y="340" font-size="16" fill="#4f6863">execute → new observation (closed loop)</text>
+    </g>
+   </svg>
+   <p class="sm mute" style="margin:0">Trained by <b>imitation learning</b>: copy what humans did in recorded robot demos.</p>
+  </div>
+  <div class="col" style="flex:.85;gap:16px;justify-content:center">
+   <ul class="sm">
+    <li><b>Input:</b> camera images, robot state, and a text instruction.</li>
+    <li><b>Output:</b> robot motions (arm movement + gripper) for the next \(H\) steps, called an <b>action chunk</b>.</li>
+   </ul>
+   <table style="font-size:19px"><thead><tr><th>How the actions are output</th><th>Examples</th></tr></thead><tbody>
+    <tr><td>As text-like tokens</td><td>RT-2, OpenVLA</td></tr>
+    <tr class="us"><td>With a <b>generative model</b> (diffusion / flow)</td><td>π<sub>0</sub>, π<sub>0.5</sub>, GR00T N1.7</td></tr></tbody></table>
+  </div>
+ </div>
+ <aside class="notes">在進入論文之前，先補一點背景。VLA 就是 Vision-Language-Action model：輸入是相機影像、機器人狀態和一句語言指令，輸出是機器人的動作。它通常是拿一個預訓練好的 VLM 當 backbone，再接一個 action head，用人類遙控收集的 demonstration 做 imitation learning。現在的 VLA 大多一次預測未來 H 步的 action chunk，執行完再根據新的觀測重新規劃，所以是 closed loop。早期像 RT-2、OpenVLA 是把動作離散成 token 用自回歸生成；比較新的 π0、π0.5、GR00T 則是用 diffusion 或 flow matching 這種連續的生成式 head，原因是 demonstration 本身是多模態的（同一個任務有很多種做法），而且機器人需要平滑、高頻的連續控制。</aside>
+</section>
+
+<!-- ============ 3. BACKGROUND ============ -->
+<section class="slide" data-hook="fm" data-title="Flow matching in VLAs">
+ <p class="kick">Background ②</p><h2>How a VLA generates actions: flow matching</h2>
+ <div id="fmw">
+  <canvas id="fmc"></canvas>
+  <div class="fmp">
+   <div class="fgoal" data-s="0-0">Goal: turn random <span class="warm">noise</span> into a <span class="hi">good action</span></div>
+   <div class="fblk ftr" data-s="1-5">
+    <span class="tag">① Training</span>
+    <div class="eq" data-s="1-5">\(x_t=(1-t)\,x_0+t\,\epsilon\)</div>
+    <div data-s="2-5"><div class="eq">\(\mathcal{L}_{\mathrm{FM}}=\mathbb{E}\,\big\|v_\theta(x_t,t,c)-(\epsilon-x_0)\big\|^2\)</div><p class="fc">learn the direction along the line</p></div>
+    <p class="fc" data-s="3-5">repeat for many (demo, noise) pairs</p>
+   </div>
+   <div class="fblk fin" data-s="4-5">
+    <span class="tag" style="background:#2468e8">② Inference</span>
+    <div class="eq">\(y_1=\epsilon,\quad \frac{\mathrm{d}y_t}{\mathrm{d}t}=v_\theta(y_t,t,c),\quad t:1\to0\)</div>
+    <p class="fc">~10 steps along the learned direction</p>
+    <div class="fmsg" data-s="5-5"><b>Same noise → same action</b><br>Different noise → different action<br><button id="fmrs" type="button">↻ Resample noise</button></div>
+   </div>
+  </div>
+ </div>
+ <i class="f" hidden></i><i class="f" hidden></i><i class="f" hidden></i><i class="f" hidden></i><i class="f" hidden></i>
+ <aside class="notes">VLA 的 action head 要怎麼產生連續動作？π0、π0.5、GR00T 用的是 flow matching，條件 c 就是影像加語言指令。這頁是動畫，每按一次右鍵進下一步，按左鍵可以倒退。<br>（1）左邊綠點是示範動作 x0，分成上下兩群，代表同一個任務有兩種正確做法；右邊橘點是高斯雜訊。目標是把隨機雜訊變成一個好的動作。<br>（2）訓練：取一個示範動作和一個雜訊，連成一條直線，線上來回移動的點就是 x_t = (1−t)x0 + tε。<br>（3）在線上的每一點，教模型預測沿著這條線的方向，也就是 ε − x0，這就是 FM loss。<br>（4）對很多組（示範、雜訊）重複這件事，模型就學會在空間中每個位置該往哪裡走。<br>（5）推論：背景所有雜訊粒子都沿著學到的方向流向兩群動作；粗的藍線是其中一個雜訊 ε1，走大約 10 步到一個動作。<br>（6）換一個雜訊 ε2，走到另一個動作，甚至是另一群。重點：同一個雜訊永遠走到同一個動作，不同雜訊走到不同動作，唯一的隨機來源就是起始雜訊。可以按「Resample noise」現場重抽示範。這就是整篇論文的出發點。</aside>
+</section>
+
+<!-- ============ 4. PROBLEM ============ -->
+<section class="slide" data-title="Problem definition" style="--sm:23px">
+ <p class="kick">Problem definition</p><h2>VLAs are sensitive to the initial noise</h2>
+ <div class="row" style="gap:50px">
+  <div class="col" style="flex:.9"><div class="figbox"><img class="fig" src="assets/fig/fig1_noise_sensitivity.jpg" alt="Noise sensitivity figure"></div></div>
+  <div class="col" style="flex:1.1;gap:26px;justify-content:center">
+   <p class="sm" style="margin:0">Same image, same instruction. Only the <b>starting noise</b> changes.</p>
+   <div class="lgd">
+    <div><svg viewBox="0 0 60 20"><path d="M2 10H58" stroke="#ef7d1a" stroke-width="5" stroke-linecap="round"/></svg><span><b style="color:#e8590c">Orange</b>: action made from noise \(\epsilon_1\).<br>It places the cube too far <b>left</b> → the cube falls.</span></div>
+    <div><svg viewBox="0 0 60 20"><path d="M2 10H58" stroke="#2468e8" stroke-width="5" stroke-linecap="round"/></svg><span><b style="color:#2468e8">Blue</b>: action made from noise \(\epsilon_2\).<br>It places the cube too far <b>right</b> → the cube falls.</span></div>
+    <div><svg viewBox="0 0 60 20"><path d="M2 10H58" stroke="#111" stroke-width="3" stroke-dasharray="5 5"/><circle cx="58" cy="10" r="5" fill="#111"/></svg><span><b>Black (dashed)</b>: the <b>average action</b>, from the center of \(\mathcal{N}(0,I)\).<br>The orange and blue actions drift away from it.</span></div>
+   </div>
+   <div class="call f"><b>Question:</b> is this error just random? Or does each noise push the robot in a <b>fixed direction</b>? If so, can we cancel it?</div>
+  </div>
+ </div>
+ <aside class="notes">接下來是問題定義，直接看論文的 Figure 1。圖片和語言指令都一樣，唯一不同的是起始雜訊。<br>橘色這條是從雜訊 ε1 出發生成的動作，它把方塊放得太左，方塊掉下來；藍色是從 ε2 出發，放得太右，也掉下來。黑色虛線是從高斯分布中心出發，也就是平均的動作，橘色和藍色都是從它往兩邊偏掉。這張圖是示意圖。<br>而且機器人是 closed loop，一次放歪就會改變場景，下一步更糟，很難救回來。<br>下半部是這篇的方法：用修正過的雜訊 ε-tilde，紫色箭頭表示把偏差拉回來，兩條軌跡都落在平均附近，方塊就疊成功了，這個後面會講。<br>所以論文要問：這個偏差只是隨機的嗎？還是每個雜訊會固定往某個方向推？如果是固定方向，能不能把它消掉？</aside>
+</section>
+
+<!-- ============ 4b. PRIOR WORK ============ -->
+<section class="slide" data-title="Prior work">
+ <p class="kick">Related work</p><h2>What others did: work around the noise</h2>
+ <table class="pw" style="font-size:23px;margin-top:20px"><thead><tr><th>Approach</th><th>Idea</th><th>Examples</th><th>Cost</th></tr></thead><tbody>
+  <tr><td>Initial noise selection</td><td>search for a "good" noise</td><td>DSRL, Golden Ticket</td><td>noise search / RL</td></tr>
+  <tr><td>Denoising guidance</td><td>push the denoising toward the goal</td><td>VLS, Hume</td><td>extra evaluations</td></tr>
+  <tr><td>Final action selection</td><td>try many actions, keep the best</td><td>RoboMonkey, TACO, KeyStone</td><td>4–16 candidates</td></tr>
+  <tr><td>Training-time source design</td><td>change where the noise comes from</td><td>ResVLA, WarmPrior, GeCO</td><td>architecture change</td></tr>
+ </tbody></table>
+ <div class="row" style="flex:none;gap:26px;margin-top:48px">
+  <div class="call f" style="flex:1;font-size:26px"><b>Missing:</b> nobody explains <i>what</i> the noise actually does to the action. The model is still sensitive to it.</div>
+  <div class="call f" style="flex:1;font-size:26px"><b>This paper:</b> finds that noise pushes the action in a <b>fixed direction</b>, and removes it almost for free (AC in training, TR at test time).</div>
+ </div>
+ <aside class="notes">既有方法大致分成四類。前三類都在 inference 時處理：挑一個好的初始雜訊、在去噪過程中做 guidance、或是抽很多候選動作再挑一個，這些都會增加部署時的計算量。第四類是在訓練時重新設計雜訊的 source distribution，但要改模型架構。這些方法都是在「繞過」雜訊，沒有人去問雜訊到底系統性地對動作做了什麼，這就是這篇論文的切入點。</aside>
+</section>
+
+<!-- ============ 5. OBSERVATIONS ============ -->
+<section class="slide" data-hook="obs" data-title="Observations" style="--sm:20px">
+ <p class="kick">Analysis</p><h2>Two observations across π<sub>0</sub>, π<sub>0.5</sub>, GR00T N1.7</h2>
+ <div class="obw"><img src="assets/fig/observations.jpg" alt="Observations figure"><div class="obx" id="obx"></div></div>
+ <div class="row" style="flex:none;gap:22px;margin-top:14px">
+  <div class="card col f ob" data-b="0,0,14.2,100" style="flex:.9"><b>(a) How to read it</b><span class="sm">One color = one noise. Average action removed: lines start at the <b>black dot</b> and show the <b>shift</b>.</span></div>
+  <div class="card col f ob" data-b="14.6,0,46.2,100" style="flex:1.1"><b>(b) Obs 1: same noise → same way</b><span class="sm">Rows: models. Columns: tasks. Same noise (color) points the <b>same way</b> in every task.</span></div>
+  <div class="card col f ob" data-b="60.4,0,39.6,100" style="flex:1"><b>(c) Obs 2: flip noise → flip way</b><span class="sm">Use <span class="cool">\(-\epsilon\)</span> instead of <span class="warm">\(\epsilon\)</span>: the shift goes the <b>opposite way</b>.</span></div>
+ </div>
+ <aside class="notes">這頁每按一次右鍵，圖上會框出對應的區塊。<br>（1）先框 (a)：怎麼看這張圖。對同一個條件抽很多個雜訊，先算出平均動作，再把每條軌跡減掉平均，所以每條線都從中間黑點出發，畫的是「偏差」。一個顏色代表一個雜訊，細線是同一個雜訊在不同 episode 的結果，粗線是平均。<br>（2）框 (b)：觀察一。每一列是一個模型：π0、π0.5、GR00T N1.7；每一欄是不同任務，像 mug on plate、open drawer。可以看到同一個顏色，也就是同一個雜訊，換了任務之後還是指向差不多的方向，例如紅色一直往左、綠色一直往上。所以偏差的方向主要由雜訊決定，不是由任務決定。<br>（3）框 (c)：觀察二。橘色是用 ε，藍色是用 −ε，在同一個條件下，兩者的偏差幾乎正好相反。這兩個觀察在三個模型上都成立，暗示雜訊裡有某個成分在決定方向，下一頁就要猜它是什麼。</aside>
+</section>
+
+<!-- ============ 6. HYPOTHESIS ============ -->
+<section class="slide" data-hook="matrix" data-title="Hypothesis" style="--sm:23px">
+ <p class="kick">Analysis</p><h2>Guess: the <span class="hi">average of the noise over time</span> sets the direction</h2>
+ <div class="mx" id="mx"></div>
+ <div class="eq" style="margin-top:22px">\(\bar{\epsilon} = \frac{1}{H}\,\epsilon^{\top}\mathbf{1} \in \mathbb{R}^{d}\) <span class="eqt">average over the \(H\) time steps</span></div>
+ <div class="row" style="flex:none;gap:26px;margin-top:16px">
+  <div class="card col f"><b>Same for every task</b><span class="sm">It only depends on the noise. → explains Obs 1.</span></div>
+  <div class="card col f"><b>Flips sign with \(-\epsilon\)</b><span class="sm">Flip the noise, the average flips too. → explains Obs 2.</span></div>
+  <div class="card col f"><b>Not zero</b><span class="sm">Averaging only 10 random numbers rarely gives 0 (typical size ≈ 0.32).</span></div>
+ </div>
+ <aside class="notes">雖然雜訊的期望值是零，但任何單一樣本只在 H=10 個時間步上取平均，平均值不會剛好是零，它的標準差是 1 除以根號 H，大約 0.32。這個時間平均向量 ε-bar 不管場景是什麼都一樣，而且雜訊取負號時它也跟著變號，剛好可以解釋前面兩個觀察。所以作者的假設是：雜訊的 temporal mean 決定了偏差的方向。</aside>
+</section>
+
+<!-- ============ 7. THEORY ============ -->
+
+
+
+
+<section class="slide" data-hook="thC" data-title="Theory" style="--sm:22px">
+ <p class="kick">Analysis · theory</p><h2>Why? A simple Gaussian model explains both observations</h2>
+ <div class="row thr" style="gap:30px">
+  <div class="col ths" style="flex:1;gap:12px;justify-content:center">
+   <div class="card"><span class="tag">① Assume</span><span class="sm">Demos scatter around an <b>average path</b> \(\mu_c\). Nearby time steps move <b>together</b> (\(\Sigma_c\)).</span>
+    <div class="eq">\(x_0\mid c\;\sim\;\mathcal{N}(\mu_c,\;\Sigma_c)\)</div></div>
+   <div class="card f"><span class="tag">② Solve flow matching exactly</span><span class="sm">Generated action = average + <b>smoothed noise</b>.</span>
+    <div class="eq" style="font-size:25px">\(y_0=\mu_c+\Sigma_c^{1/2}\,\epsilon\)</div></div>
+   <div class="card f"><span class="tag">③ Average shift over time</span><span class="sm">It points along the <b>noise average</b> \(\bar{\epsilon}\), for <b>every task</b>. The task only sets the length. → <b>Obs 1</b></span>
+    <div class="eq" style="font-size:25px">\(\mathbb{E}[\,b_c\mid\bar{\epsilon}\,]=s_c\,\bar{\epsilon},\quad s_c>0\)</div></div>
+   <div class="card f"><span class="tag">④ Flip the noise</span><span class="sm">\(-\epsilon\) gives \(-\bar{\epsilon}\), so the shift <b>flips</b>. → <b>Obs 2</b></span></div>
+   <p class="xs mute" style="margin:0">Full derivation: backup slides, or paper Sec. 3.3 + Appendix A.</p>
+  </div>
+  <div class="thc"><canvas id="thCc"></canvas></div>
+ </div>
+ <aside class="notes">前一頁猜測是雜訊的時間平均決定方向，這頁用一個簡單的模型說明為什麼。<br>（①）假設：同一個任務的示範會圍繞一條平均軌跡 μc，有一點偏差；而且偏差是平滑的，手如果在某一步偏左，接下來幾步也會偏左，Σc 描述這種「時間步一起動」的關係。右邊是二維的動作平面，原點是平均動作；橘色星星是一個雜訊的時間平均 ε-bar，紫色箭頭是它造成的偏移。<br>（②）在這個假設下，flow matching 可以直接解出來：生成的動作 = 平均 + 被抹平的雜訊。抹平的意思是雜訊裡亂跳的部分被濾掉，但「整體偏正或偏負」的部分會留下來。<br>（③）把動作的偏移對時間取平均，算出來剛好是 s_c 乘上 ε-bar。方向只看 ε-bar，跟任務無關；任務只影響長度 s_c。右邊三個任務，方向一樣、長度不同，這就是觀察一。<br>（④）雜訊取負號，ε-bar 變號，偏移就反過來，這就是觀察二。<br>完整推導放在最後的 backup。被問 s_c 是什麼：1ᵀΣc^{1/2}1 / H，動作越平滑越大，最大是根號 H。下一頁用真實模型驗證。</aside>
+</section>
+
+<!-- ============ 8. VALIDATION ============ -->
+<section class="slide" data-title="Empirical validation">
+ <p class="kick">Analysis</p><h2>Check on real models: bias ≈ noise average</h2>
+ <div class="row" style="gap:36px">
+  <div class="col" style="flex:1.1;gap:12px">
+   <img class="fig" src="assets/fig/fig3_temporal_mean_alignment.png" alt="Temporal mean alignment">
+   <p class="sm">64 noises × 120 tasks. How well the bias lines up with \(\bar{\epsilon}\) (cosine similarity, 1 = perfect):</p>
+   <div class="row" style="flex:none;gap:18px">
+    <div class="card col c"><span class="big" style="color:#2468e8">0.98</span><span class="sm">π<sub>0</sub></span></div>
+    <div class="card col c"><span class="big" style="color:#e8890c">0.96</span><span class="sm">π<sub>0.5</sub></span></div>
+    <div class="card col c"><span class="big" style="color:#2aa84a">0.87</span><span class="sm">GR00T N1.7</span></div>
+   </div>
+  </div>
+  <div class="col" style="flex:.9;gap:8px">
+   <img class="fig" src="assets/fig/fig4_noise_trajectories.png" alt="Noise distributions and trajectories">
+   <p class="cap">★ = noise average. Each trajectory moves toward its own ★.</p>
+  </div>
+ </div>
+ <aside class="notes">雖然真實網路並不是高斯，理論還是對得很好：ε-bar 和跨條件平均後的 bias 之間的 cosine similarity，π0 是 0.98，π0.5 是 0.96，GR00T 是 0.87。圓點是位置維度，三角形是旋轉維度，都落在對角線上。右邊是三個雜訊樣本，星號標的是各自的時間平均，每條軌跡都朝自己星號的方向偏。</aside>
+</section>
+
+<!-- ============ 9. TOY DEMO ============ -->
+<section class="slide" data-hook="toy" data-title="Interactive demo" style="--sm:26px">
+ <p class="kick">Intuition · interactive</p><h2>Try it: remove the noise average</h2>
+ <div class="row" style="gap:40px">
+  <div class="toy" style="flex:1.25">
+   <div class="cv"><div><p class="cp">Noise and its average (★)</p><div class="cw"><canvas id="ca"></canvas><div id="chips" role="group" aria-label="Noise sample"></div></div></div><div><p class="cp">Generated trajectory</p><canvas id="cb"></canvas></div></div>
+   <div class="ct"><label for="rm">Remove average<input id="rm" type="range" min="0" max="100" value="0"><output id="rmo">0%</output></label><button id="fl" aria-pressed="false">Flip to −ε</button><button id="rs">Resample</button></div>
+   <div class="ro"><span><b id="o1"></b>mean endpoint drift</span><span><b id="o2"></b>relative to the original noise</span></div>
+  </div>
+  <div class="col" style="flex:.75;justify-content:center;gap:18px">
+   <p class="sm">A toy 2-D example from the project page.</p>
+   <ul class="sm">
+    <li>Each color = one noise. <b>★</b> = its average.</li>
+    <li>The path drifts toward ★.</li>
+    <li><b>Flip to \(-\epsilon\)</b>: the drift turns around.</li>
+    <li>Slide to 100%: the drift mostly goes away. That is <b>TR</b>.</li>
+   </ul>
+   <p class="xs mute">Click a colored dot to switch noise.</p>
+  </div>
+ </div>
+ <aside class="notes">這邊做一個現場 demo，用的是 project page 上的小模型。先選一個雜訊樣本，按 Flip 把它取負號，可以看到軌跡整個鏡像反過來。接著把滑桿拉到 100%，也就是從雜訊裡減掉時間平均，雖然大部分的雜訊都還在，終點的偏移卻大幅下降。這就是 temporal mean removal，也就是 TR。</aside>
+</section>
+
+<!-- ============ 10. METHOD ============ -->
+<section class="slide" data-hook="method" data-title="Method">
+ <p class="kick">Method</p><h2>The fix: AC (training) + TR (test time)</h2>
+ <div class="row" style="gap:36px;align-items:center">
+  <div class="fig2" style="flex:1.35"><div class="in"><img src="assets/fig/method.jpg" alt="Training and inference pipeline"><div class="hl"></div><div class="lab"></div></div></div>
+  <div class="st" style="flex:1">
+   <div class="s f" data-n="1" data-r="21,20,29,43" data-t="Noise pair"><b>Noise pair</b>Use the same training example twice: once with noise \(\epsilon\), once with \(-\epsilon\).</div>
+   <div class="s f" data-n="2" data-r="77,20,21,43" data-t="AC"><b>AC: make the two agree</b>Penalize the difference between the two predicted actions:<br>\(\mathcal{L}_{\mathrm{AC}} = \mathbb{E}\,\|\hat{x}_{0|t}(\epsilon) - \hat{x}_{0|t}(-\epsilon)\|_F^2\), &nbsp;\(\mathcal{L} = \mathcal{L}_{\mathrm{FM}} + \lambda\,\mathcal{L}_{\mathrm{AC}}\)</div>
+   <div class="s f" data-n="3" data-r="2,74,48,25" data-t="TR"><b>TR: remove the average</b>\(\widetilde{\epsilon} = \epsilon - \mathbf{1}\bar{\epsilon}^{\top}\): subtract the noise's average over time.</div>
+   <div class="s f" data-n="4" data-r="52,74,46,25" data-t="Action generation"><b>Generate</b>Start from \(\widetilde{\epsilon}\) as usual. No search, no extra cost.</div>
+  </div>
+ </div>
+ <div class="call f" style="margin-top:16px;font-size:21px"><b>Why both?</b> TR alone is not enough: the model may have <i>learned</i> to follow the noise average. AC trains it to <b>ignore</b> that.</div>
+ <aside class="notes">一步一步看這個 pipeline。訓練時，每個 batch 抽 ε 和 −ε，用同一個 x0 和同一個 t，各自算出一步去噪的估計 x0 的估計值，然後懲罰兩者差的平方，這就是 AC loss。FM loss 只算在 ε 那一支，但 AC 的梯度會流過兩支。λ 在 π0.5 是 3，在 GR00T 是 5。推論時就是把時間平均減掉。為什麼兩個都要？因為模型可能在訓練時已經學會把 ε-bar 當成方向上的 prior，只做 TR 的話這個映射沒變；AC 則是直接訓練模型忽略輸出中跟著雜訊變號的那部分。另外注意，減掉平均後的雜訊已經不是標準的 N(0, I)，它落在一個 (H−1)·d 維的子空間，後面的 ablation 會說明這其實沒問題。</aside>
+</section>
+
+<!-- ============ 12. SIMPLERENV ============ -->
+<section class="slide" data-title="SimplerEnv">
+ <p class="kick">Experiments · simulation</p><h2>Less noise effect → higher success (SimplerEnv)</h2>
+ <div style="flex:1;display:flex;flex-direction:column;justify-content:center"><div class="row" style="flex:none;gap:26px;margin-bottom:26px">
+  <div class="card col" style="padding:12px 20px"><span class="sm"><b>M</b>: how big the shift is &nbsp;\(\mathbb{E}_{c,\epsilon}\|y_0(\epsilon,c) - \bar{y}_0(c)\|_F^2\)</span></div>
+  <div class="card col" style="padding:12px 20px"><span class="sm"><b>C</b>: same direction across tasks? &nbsp;\(\mathbb{E}_{\epsilon}\mathbb{E}_{c\neq c'}\cos\big(b_c(\epsilon), b_{c'}(\epsilon)\big)\)</span></div>
+ </div>
+ <table style="font-size:22.5px">
+  <thead><tr><th rowspan="2">Method</th><th class="sp mc" colspan="2">Fractal</th><th class="sp" colspan="4">Google Robot (VM)</th><th class="sp" colspan="4">Google Robot (VA)</th><th class="sp mc" colspan="2">Bridge</th><th class="sp" colspan="5">WidowX</th></tr>
+  <tr><th class="sp mc">M↓</th><th class="mc">C↓</th><th class="sp">Coke</th><th>Near</th><th>Drawer</th><th>Avg</th><th class="sp">Coke</th><th>Near</th><th>Drawer</th><th>Avg</th><th class="sp mc">M↓</th><th class="mc">C↓</th><th class="sp">Spoon</th><th>Carrot</th><th>Cube</th><th>Eggpl.</th><th>Avg</th></tr></thead>
+  <tbody>
+   <tr><td>Baseline</td><td class="sp mc">5.59</td><td class="mc">0.87</td><td class="sp">93.7</td><td>77.5</td><td>55.1</td><td>75.4</td><td class="sp">85.6</td><td>75.7</td><td>30.4</td><td>63.9</td><td class="sp mc">3.30</td><td class="mc">0.95</td><td class="sp">79.2</td><td>66.7</td><td>8.3</td><td>41.7</td><td>49.0</td></tr>
+   <tr><td>+ TR</td><td class="sp mc">4.93</td><td class="mc">0.44</td><td class="sp">89.3</td><td class="b">82.1</td><td>56.0</td><td>75.8</td><td class="sp">85.6</td><td>76.2</td><td>31.5</td><td>64.4</td><td class="sp mc">3.02</td><td class="mc">0.87</td><td class="sp">70.8</td><td class="b">70.8</td><td class="b">12.5</td><td>50.0</td><td>51.0</td></tr>
+   <tr><td>+ AC</td><td class="sp mc">1.72</td><td class="mc">0.50</td><td class="sp">96.3</td><td>78.8</td><td>55.6</td><td>76.9</td><td class="sp">89.9</td><td>77.5</td><td class="b">42.3</td><td class="b">69.9</td><td class="sp mc">1.67</td><td class="mc">0.46</td><td class="sp">75.0</td><td>54.2</td><td>0.0</td><td class="b">83.3</td><td>53.1</td></tr>
+   <tr class="us"><td>+ AC + TR (ours)</td><td class="sp mc b">1.53</td><td class="mc b">0.39</td><td class="sp b">98.0</td><td>78.3</td><td class="b">57.9</td><td class="b">78.1</td><td class="sp b">90.4</td><td class="b">77.7</td><td>40.7</td><td>69.6</td><td class="sp mc b">1.49</td><td class="mc b">0.21</td><td class="sp b">83.3</td><td>58.3</td><td>4.2</td><td>79.2</td><td class="b">56.3</td></tr>
+  </tbody></table></div>
+ <aside class="notes">這邊有兩個指標。M 是每個樣本相對平均動作的偏差大小；C 是同一個雜訊在不同條件下推的方向是否一致，C 接近 1 代表有很強的共同 bias。Baseline 的 C 是 0.87 和 0.95，代表 bias 幾乎完全共用。TR 主要降低 C，AC 主要降低 M，兩個合在一起時兩個指標都最低，平均成功率也最好：VM 加 2.7、VA 加 5.7、WidowX 加 7.3。不過單一任務的結果有些波動，例如 WidowX 的 stack cube 反而下降。</aside>
+</section>
+
+<!-- ============ 13. BIAS VIS ============ -->
+<section class="slide" data-title="Bias visualization" style="--sm:26px">
+ <p class="kick">Experiments · simulation</p><h2>The shift, before and after the fix</h2>
+ <div class="row" style="gap:36px;align-items:center">
+  <div class="col" style="flex:1.45"><img class="fig" src="assets/fig/fig6_bias_correction.png" alt="Bias correction visualization"></div>
+  <div class="col" style="flex:.8;gap:20px">
+   <div class="card"><b>Baseline (top)</b><p class="sm" style="margin:6px 0 0">Each noise (color) points the <b>same way</b> in every task.</p></div>
+   <div class="card"><b>Ours (bottom)</b><p class="sm" style="margin:6px 0 0">No shared direction anymore, and the shift is about <b>5× smaller</b>.</p></div>
+   <p class="xs mute">Look at the axes: ±2 (baseline) vs. ±0.3 (ours).</p>
+  </div>
+ </div>
+ <aside class="notes">這和前面觀察的圖是同一種畫法，用 GR00T 在三個任務上。上排是 baseline：noise 1 每個任務都往右、noise 2 每個任務都往上。下排是修正後：顏色之間在不同任務上已經沒有一致的方向，而且看座標軸刻度，分散程度大約縮小了五倍。</aside>
+</section>
+
+<!-- ============ 14. LIBERO TABLE ============ -->
+<section class="slide" data-title="LIBERO">
+ <p class="kick">Experiments · simulation</p><h2>LIBERO &amp; LIBERO-Plus: top scores, no extra cost</h2>
+ <table class="tight" id="libt" style="font-size:18px">
+  <thead><tr><th rowspan="2">Method</th><th rowspan="2">#Cand.</th><th class="sp" colspan="5">LIBERO</th><th class="sp" colspan="8">LIBERO-Plus</th></tr>
+  <tr><th class="sp">Spatial</th><th>Object</th><th>Goal</th><th>Long</th><th>Avg</th><th class="sp">Cam</th><th>Robot</th><th>Lang</th><th>Light</th><th>BG</th><th>Noise</th><th>Layout</th><th>Avg</th></tr></thead>
+  <tbody>
+   <tr class="grp"><td colspan="15">Base VLAs</td></tr>
+   <tr><td>OpenVLA-OFT</td><td>1</td><td class="sp">97.7</td><td>98.0</td><td>96.1</td><td>95.3</td><td>96.8</td><td class="sp">55.6</td><td>21.7</td><td>81.0</td><td>92.7</td><td>91.0</td><td class="u">78.6</td><td>68.7</td><td>67.9</td></tr>
+   <tr><td>X-VLA</td><td>1</td><td class="sp">98.2</td><td>98.6</td><td>97.8</td><td class="b">97.6</td><td class="u">98.1</td><td class="sp">23.4</td><td class="b">89.7</td><td>75.7</td><td>88.2</td><td class="b">96.0</td><td>62.7</td><td>71.8</td><td>71.4</td></tr>
+   <tr class="grp"><td colspan="15">Inference-time approaches (extra compute)</td></tr>
+   <tr><td>RoboMonkey</td><td>16</td><td class="sp">98.6</td><td>99.0</td><td>97.6</td><td>94.0</td><td>97.3</td><td class="sp" colspan="8">–</td></tr>
+   <tr><td>Hume</td><td>5</td><td class="sp">98.6</td><td class="b">99.8</td><td class="b">99.4</td><td class="u">96.7</td><td class="b">98.6</td><td class="sp" colspan="8">–</td></tr>
+   <tr><td>TokenPB</td><td>16</td><td class="sp">96.6</td><td>98.8</td><td>97.0</td><td>94.6</td><td>96.8</td><td class="sp">43.2</td><td>54.2</td><td class="u">88.4</td><td>93.6</td><td>92.7</td><td>74.6</td><td>79.7</td><td>73.5</td></tr>
+   <tr class="grp"><td colspan="15">Training-time approaches</td></tr>
+   <tr><td>BehaviorVLA</td><td>1</td><td class="sp u">99.2</td><td class="u">99.4</td><td>98.8</td><td>94.6</td><td>98.0</td><td class="sp" colspan="8">–</td></tr>
+   <tr><td>ResVLA</td><td>1</td><td class="sp">96.8</td><td>98.6</td><td>97.4</td><td>92.4</td><td>96.3</td><td class="sp">49.8</td><td>59.9</td><td class="b">88.5</td><td>90.5</td><td class="u">94.9</td><td>76.8</td><td>79.0</td><td>75.3</td></tr>
+   <tr class="grp"><td colspan="15">Ours (measured by the authors)</td></tr>
+   <tr><td>GR00T N1.7</td><td>1</td><td class="sp">98.0</td><td>99.2</td><td>98.2</td><td>86.4</td><td>95.5</td><td class="sp u">57.3</td><td>61.8</td><td>82.3</td><td class="u">94.5</td><td>93.5</td><td>71.7</td><td class="u">80.9</td><td>75.8</td></tr>
+   <tr class="us"><td>GR00T N1.7 + ours</td><td>1</td><td class="sp">99.0</td><td class="u">99.4</td><td>98.6</td><td>92.0</td><td>97.3</td><td class="sp b">58.2</td><td>59.0</td><td>84.6</td><td class="b">94.8</td><td>94.2</td><td class="b">81.2</td><td>77.8</td><td class="u">77.0</td></tr>
+   <tr class="d"><td></td><td></td><td class="sp">+1.0</td><td>+0.2</td><td>+0.4</td><td>+5.6</td><td>+1.8</td><td class="sp">+0.9</td><td class="n">−2.8</td><td>+2.3</td><td>+0.3</td><td>+0.7</td><td>+9.5</td><td class="n">−3.1</td><td>+1.2</td></tr>
+   <tr><td>π<sub>0.5</sub></td><td>1</td><td class="sp">95.4</td><td>99.2</td><td>96.0</td><td>84.6</td><td>93.8</td><td class="sp">51.2</td><td>70.0</td><td>72.5</td><td>85.8</td><td>83.6</td><td>67.8</td><td>79.9</td><td>71.8</td></tr>
+   <tr class="us"><td>π<sub>0.5</sub> + ours</td><td>1</td><td class="sp b">99.4</td><td class="b">99.8</td><td class="u">99.2</td><td>96.0</td><td class="b">98.6</td><td class="sp">56.2</td><td class="u">75.7</td><td>77.0</td><td>91.7</td><td>89.5</td><td>73.8</td><td class="b">85.6</td><td class="b">77.3</td></tr>
+   <tr class="d"><td></td><td></td><td class="sp">+4.0</td><td>+0.6</td><td>+3.2</td><td>+11.4</td><td>+4.8</td><td class="sp">+5.0</td><td>+5.7</td><td>+4.5</td><td>+5.9</td><td>+5.9</td><td>+6.0</td><td>+5.7</td><td>+5.5</td></tr>
+  </tbody></table>
+ <aside class="notes">這是主要結果表。π0.5 在 LIBERO 從 93.8 提升到 98.6，在 LIBERO-Plus 從 71.8 到 77.3，七種擾動類別全部都有進步。GR00T 進步比較少，在 Robot 和 Layout 兩類還有下降。單項最大的進步在 LIBERO-Long，加 11.4，符合「偏移會隨長時間累積」的說法。π0.5 加上這個方法和 Hume 並列最高的 98.6，但 Hume 每次要評估 5 個候選，這個方法只要 1 個。要注意的是，其他方法的數字是直接引用各自論文的。</aside>
+</section>
+
+<!-- ============ 16. LIBERO ROLLOUTS ============ -->
+<section class="slide" data-hook="libero" data-title="LIBERO rollouts">
+ <p class="kick">Experiments · simulation</p><h2>Videos: LIBERO (π<sub>0.5</sub>), same start for all</h2>
+ <div id="rollLib" style="margin:0 auto;width:100%"></div>
+ <aside class="notes">同一個初始狀態，五個版本：一個參考方法（Hume 或 ResVLA）、baseline、只加 TR、只加 AC，以及完整的方法。可以注意看 baseline 抓偏或衝過頭，而完整的方法能把任務完成。可以用上面的分頁切換不同任務。</aside>
+</section>
+
+<!-- ============ 17. SIMPLER ROLLOUTS ============ -->
+<section class="slide" data-hook="simpler" data-title="SimplerEnv rollouts">
+ <p class="kick">Experiments · simulation</p><h2>Videos: SimplerEnv (GR00T N1.7)</h2>
+ <div id="rollSim" style="margin:0 -50px;flex:1;display:flex;flex-direction:column;justify-content:center"></div>
+ <aside class="notes">SimplerEnv 的部分，包含 Google Robot 的 visual matching 和 variant aggregation 兩種設定，以及 WidowX。一樣可以用分頁切換任務。</aside>
+</section>
+
+<!-- ============ 18. REAL SETUP ============ -->
+<section class="slide" data-title="Real-robot setup" style="--sm:26px">
+ <p class="kick">Experiments · real robot</p><h2>Real robot: 10 tasks in 4 groups</h2>
+ <div class="row" style="gap:40px">
+  <div class="col" style="flex:1.45;justify-content:center"><img class="fig" src="assets/fig/fig9_real_robot_setup.jpg" alt="Real robot setup"></div>
+  <div class="col" style="flex:.75;gap:16px;justify-content:center">
+   <ul class="sm">
+    <li><b>xArm6</b> robot arm + gripper</li>
+    <li>3 cameras (2 fixed, 1 on the wrist)</li>
+    <li><b>50 human demos per task</b> (VR teleoperation)</li>
+    <li>All versions use the same data</li>
+    <li>4 versions × 10 tasks × <b>5 tries</b></li>
+   </ul>
+   <table class="xs" style="font-size:18px"><thead><tr><th>Category</th><th>Tasks</th></tr></thead><tbody>
+    <tr><td>Pick &amp; Place</td><td>Place Fruits · Place Tools · Sort Items</td></tr>
+    <tr><td>Hang</td><td>Move Cup · Hang Cup · Rack Plate</td></tr>
+    <tr><td>Push</td><td>Push Bottle · Push Cubes</td></tr>
+    <tr><td>Stack</td><td>Stack Cubes · Unstack Cubes</td></tr></tbody></table>
+  </div>
+ </div>
+ <aside class="notes">真實機器人用的是 xArm6，配三台相機。共十個任務、分四類，每個任務用 Meta Quest Pro 遙控收 50 條 demonstration。Baseline 和 AC 版本用同一份資料 fine-tune，每個版本、每個任務測五次。π0.5 的結果在正文，GR00T 的結果在附錄。</aside>
+</section>
+
+<!-- ============ 19. REAL RESULTS ============ -->
+<section class="slide" data-hook="rate" data-title="Real-robot results">
+ <p class="kick">Experiments · real robot</p><h2>Real robot: 40 → 68% (π<sub>0.5</sub>), 28 → 60% (GR00T)</h2>
+ <div class="row" style="gap:30px;align-items:center">
+  <div class="col rate" style="flex:1.9;margin-left:-40px" id="rate"></div>
+  <div class="col" style="flex:.95;gap:14px;margin-right:-20px">
+   <table style="font-size:21px"><thead><tr><th>Success (%)</th><th>π<sub>0.5</sub></th><th>GR00T</th></tr></thead><tbody>
+    <tr><td>Baseline</td><td>40 <span class="xs mute">[28,54]</span></td><td>28 <span class="xs mute">[17,42]</span></td></tr>
+    <tr><td>+ TR</td><td>50 <span class="xs mute">[37,63]</span></td><td>38 <span class="xs mute">[26,52]</span></td></tr>
+    <tr><td>+ AC</td><td>48 <span class="xs mute">[35,61]</span></td><td>48 <span class="xs mute">[35,61]</span></td></tr>
+    <tr class="us"><td>Ours</td><td class="b">68 <span class="xs mute">[54,79]</span></td><td class="b">60 <span class="xs mute">[46,72]</span></td></tr></tbody></table>
+   <p class="mute" style="margin:0;font-size:19px">[ ] = 95% range. With only 50 tries, only AC+TR is clearly better than baseline.</p>
+   <ul style="margin:0;font-size:19.5px">
+    <li><b>Hang</b> tasks stay hard: the fix cannot teach skills the model never learned.</li>
+    <li>Baseline often <b>pushes down into objects</b> and the robot stops. Ours: never.</li>
+    <li>Also <b>faster</b>: 34.5 → 27.7 s (π<sub>0.5</sub>), 43.3 → 33.8 s (GR00T).</li>
+   </ul>
+  </div>
+ </div>
+ <aside class="notes">可以用分頁切換 backbone。π0.5 從 40% 進步到 68%，GR00T 從 28% 進步到 60%。每格只有 50 次試驗，所以單獨加 TR 或 AC 在統計上不一定顯著，但兩個合在一起在兩個 backbone 上都顯著。Hang 類別幾乎還是零，代表雜訊修正沒辦法補救 policy 本來就沒學會的行為。我覺得很有意思的一點是：baseline 有時會往下壓到物體導致機器人停機，加上 AC+TR 之後這種失敗完全消失。成功的試驗也做得比較快。</aside>
+</section>
+
+<!-- ============ 20. REAL VIDEOS ============ -->
+<section class="slide" data-hook="real" data-title="Real-robot rollouts">
+ <p class="kick">Experiments · real robot</p><h2>Real robot videos</h2>
+ <div id="rollReal" style="max-width:1360px;margin:0 auto;width:100%"></div>
+ <aside class="notes">每一列是一個 backbone，每一欄是一個版本，用上面的分頁切換任務。疊方塊這個任務最能看出偏移的效果。</aside>
+</section>
+
+<!-- ============ 23. CONCLUSION ============ -->
+<section class="slide" data-title="Conclusion" style="--sm:28px">
+ <p class="kick">Summary</p><h2>Conclusion &amp; limitations</h2>
+ <div class="row" style="gap:36px">
+  <div class="col" style="gap:16px">
+   <div class="card"><span class="tag">Takeaways</span><ul class="sm">
+    <li>The starting noise pushes VLA actions in a <b>fixed direction</b>: the direction of the noise's <b>average</b>.</li>
+    <li>A simple Gaussian model explains why.</li>
+    <li><b>AC</b> (training) + <b>TR</b> (test time) remove it and raise success, in simulation and on real robots.</li>
+    <li>TR is <b>free</b>. AC adds a little training cost.</li></ul></div>
+  </div>
+  <div class="col" style="gap:16px">
+   <div class="card" style="background:#fff7f2;border-color:#ffd8c2"><span class="tag" style="background:#e8590c">Limitations (stated by the authors)</span><ul class="sm">
+    <li>The theory assumes simple Gaussian actions and a perfect model.</li>
+    <li>AC makes training slower.</li>
+    <li>It may reduce <b>useful variety</b> when a task has several good solutions.</li></ul></div>
+  </div>
+ </div>
+ <aside class="notes">總結一下：初始雜訊會把 VLA 的動作推向固定方向，方向就是雜訊的時間平均；作者用一個簡單的高斯模型解釋原因，再用訓練時的 AC 和推論時的 TR 把它修掉，模擬和真實機器人上都有進步，而且 TR 幾乎零成本。限制是作者自己提到的三點：理論假設比較理想、AC 會讓訓練變慢、以及在有多種正確解法的任務上可能會降低動作的多樣性。</aside>
+</section>
+
+<!-- ============ 25. THANKS ============ -->
+<section class="slide hero" data-title="Thanks" style="justify-content:center;align-items:center;text-align:center">
+ <svg class="eps" style="height:140px;width:90px"><use href="#E"/></svg>
+ <h1 style="font-size:64px;margin-top:20px">Thank you. Questions?</h1>
+ <p class="mute" style="margin-top:22px">Paper: arXiv 2611.33816 · Project page: june65.github.io/Epsilon-Tilde · Code: github.com/june65/Epsilon-Tilde</p>
+ <aside class="notes">以上是我的報告，謝謝大家，歡迎提問。</aside>
+</section>
+
+<!-- ============ BACKUP: full derivation ============ -->
+<section class="slide" data-hook="thA" data-title="Theory ①" style="--sm:22px">
+ <p class="kick">Backup · full derivation ①</p><h2>Why? ① Generated action = average + <span class="hi">smoothed noise</span></h2>
+ <div class="row thr" style="gap:30px">
+  <div class="col ths" style="flex:1;gap:10px;justify-content:center">
+   <div class="card"><span class="tag">① Assume</span><span class="sm">Good actions are Gaussian around an <b>average</b>. Steps move <b>together</b> over time. (Eq. 3)</span>
+    <div class="eq">\(x_0\mid c\;\sim\;\mathcal{N}(\mu_c,\;\Sigma_c)\qquad \Sigma_c:\ H\times H\)</div></div>
+   <div class="card f"><span class="tag">② Best velocity</span><span class="sm">With Gaussians, the best velocity is just a <b>linear</b> function of \(x\).</span>
+    <div class="eq">\(v^{\star}(x,t)=-\mu_c+A_t\big(x-(1-t)\mu_c\big)\)</div></div>
+   <div class="card f"><span class="tag">③ Solve the ODE</span><span class="sm">Linear ODE → exact solution, starting from \(y_1=\epsilon\).</span>
+    <div class="eq">\(y_t=(1-t)\,\mu_c+C_t^{1/2}\,\epsilon,\qquad C_t=(1-t)^2\Sigma_c+t^2I\)</div></div>
+   <div class="card f"><span class="tag">④ At t = 0</span><span class="sm">The noise is <b>smoothed</b> by \(\Sigma_c^{1/2}\) and added to the average.</span>
+    <div class="eq" style="font-size:27px">\(\boxed{\;y_0=\mu_c+\Sigma_c^{1/2}\,\epsilon\;}\)</div></div>
+  </div>
+  <div class="thc"><canvas id="thAc"></canvas></div>
+ </div>
+ <aside class="notes">這兩頁是理論推導，我用白話講，每一步只看一條式子。<br>（①）先假設：正確的動作是高斯分佈，有一個平均動作 μc，而且時間步之間會一起動，這由 Σc 描述，這就是論文 Eq. 3。右邊只畫一個動作維度：黑色虛線是平均，綠線是示範動作，都很平滑。<br>（②）flow matching 用 MSE 訓練，最好的速度就是條件期望。在高斯的情況下，它剛好是 x 的線性函數，A_t 是一個只跟 Σc 和 t 有關的矩陣，細節不用管。右邊橘色鋸齒線是起點，純雜訊。<br>（③）速度是線性的，ODE 就可以直接解出來，不用數值積分：y_t = (1−t)μc + C_t^{1/2} ε。右邊動畫就是照這條式子畫：t 從 1 到 0，雜訊被慢慢抹平。<br>（④）t=0 時 C_0 = Σc，得到結論：生成的動作 = 平均 + 被抹平的雜訊。換一個雜訊就是另一條平滑動作（紫色）。重點：雜訊裡的東西會留在動作裡。下一頁看是哪個部分決定方向。</aside>
+</section>
+
+<section class="slide" data-hook="thB" data-title="Theory ②" style="--sm:22px">
+ <p class="kick">Backup · full derivation ②</p><h2>Why? ② The <span class="hi">noise average</span> sets the direction</h2>
+ <div class="row thr" style="gap:30px">
+  <div class="col ths" style="flex:1;gap:10px;justify-content:center">
+   <div class="card"><span class="tag">① Shift</span><span class="sm">Which way the whole action moves: average of (action − mean) over time. Plug in \(y_0\).</span>
+    <div class="eq">\(b_c(\epsilon)=\tfrac{1}{H}(y_0-\mu_c)^{\top}\mathbf{1}=\tfrac{1}{H}\,\epsilon^{\top}\Sigma_c^{1/2}\mathbf{1}\)</div></div>
+   <div class="card f"><span class="tag">② Fix the noise average \(\bar{\epsilon}\)</span><span class="sm">Then, on average, <b>every step</b> of the noise equals \(\bar{\epsilon}\).</span>
+    <div class="eq">\(\mathbb{E}[\epsilon\mid\bar{\epsilon}]=\mathbf{1}\bar{\epsilon}^{\top}\)</div></div>
+   <div class="card f"><span class="tag">③ Plug in</span><span class="sm">The shift points along \(\bar{\epsilon}\). The task only sets the length \(s_c\). → <b>Obs 1</b></span>
+    <div class="eq" style="font-size:27px">\(\boxed{\;\mathbb{E}[\,b_c\mid\bar{\epsilon}\,]=s_c\,\bar{\epsilon}\;}\quad s_c>0\)</div></div>
+   <div class="card f"><span class="tag">④ Flip the noise</span><span class="sm">\(-\epsilon\) gives \(-\bar{\epsilon}\), so the shift <b>flips</b>. → <b>Obs 2</b></span></div>
+  </div>
+  <div class="thc"><canvas id="thBc"></canvas></div>
+ </div>
+ <aside class="notes">（①）先定義「偏移」：生成的動作減掉平均，再對時間取平均，就是整段動作往哪邊偏。把上一頁的 y0 代進去，μc 消掉，剩下 εᵀΣc^{1/2}1 除以 H。右邊原點是平均動作，橘色星星是雜訊的時間平均 ε-bar，紫色箭頭是這個雜訊造成的偏移。<br>（②）把 ε-bar 固定住。雜訊每個元素都是獨立同分佈，所以只知道平均的話，每一步的期望值都等於 ε-bar，寫成 1 ε-bar 轉置。右邊是很多個平均相同的雜訊，偏移會散開，但平均落在 ε-bar 這條線上。<br>（③）代進去得到：偏移的期望值 = s_c 乘 ε-bar，s_c 是大於 0 的數。方向只看 ε-bar，任務只決定長度，這就是觀察一。右邊三個任務，方向一樣、長度不同。<br>（④）雜訊取負號，ε-bar 跟著變號，偏移反過來，這就是觀察二。<br>如果被問：s_c = 1ᵀΣc^{1/2}1 / H，衡量「所有時間步一起動」這個模式被放大多少，動作越平滑越大，最大是根號 H。</aside>
+</section>
+
+</div>
+<div id="pv"></div>
+<div id="help">← → navigate · F fullscreen · S speaker notes</div>
+<script>
+/* ================= deck core ================= */
+const TEXM={};function tex(el){window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:"\\(",right:"\\)",display:false}],macros:TEXM,throwOnError:false,ignoredTags:["script","noscript","style","textarea","pre","code","option"]})}
+tex(document.getElementById("deck"));
+const deck=document.getElementById("deck"),S=[...deck.querySelectorAll(".slide")],N=S.length,PV=location.search.includes("presenter");
+let cur=0,step=0,scaleK=1,pw=null;
+const frags=s=>[...s.querySelectorAll(".f")];
+S.forEach((s,i)=>{const f=document.createElement("div");f.className="ft";f.innerHTML=`<span>ε̃ · Does Initial Noise Induce Directional Bias in VLAs?</span><span>${i+1} / ${N}</span>`;s.append(f);s.style.setProperty("--prog",((i+1)/N*100)+"%")});
+function fit(){scaleK=Math.min(innerWidth/1600,innerHeight/900);deck.style.transform=`translate(-50%,-50%) scale(${scaleK})`}
+const H={};// hooks: {enter(slide), leave(slide), step(k)}
+function stopVideos(s){s.querySelectorAll("video").forEach(v=>v.pause());s.querySelectorAll(".sg").forEach(g=>g._t=(g._t||0)+1)}
+function render(){S.forEach((s,i)=>s.classList.toggle("on",i===cur));frags(S[cur]).forEach((f,j)=>f.classList.toggle("vis",j<step));const h=H[S[cur].dataset.hook];h&&h.step&&h.step(step);
+ history.replaceState(null,"","#"+(cur+1));if(pw&&!pw.closed)pw.postMessage({cur,step},"*")}
+function go(i,st=0){i=Math.max(0,Math.min(N-1,i));if(i!==cur){const o=S[cur],ho=H[o.dataset.hook];stopVideos(o);ho&&ho.leave&&ho.leave(o)}
+ const changed=i!==cur;cur=i;step=st;render();if(changed||!S[cur]._entered){S[cur]._entered=1;const h=H[S[cur].dataset.hook];h&&h.enter&&h.enter(S[cur]);S[cur].querySelectorAll(".sg").forEach(sync)}}
+function next(){if(step<frags(S[cur]).length){step++;render()}else if(cur<N-1)go(cur+1,0)}
+function prev(){if(step>0){step--;render()}else if(cur>0)go(cur-1,frags(S[cur-1]).length)}
+addEventListener("keydown",e=>{if(PV)return;const t=e.target,inp=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA");
+ if(["ArrowRight","PageDown"," ","ArrowDown","Enter"].includes(e.key)){if(inp&&e.key.startsWith("Arrow"))return;if(t&&t.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;e.preventDefault();next()}
+ else if(["ArrowLeft","PageUp","ArrowUp","Backspace"].includes(e.key)){if(inp&&e.key.startsWith("Arrow"))return;e.preventDefault();prev()}
+ else if(e.key==="Home")go(0);else if(e.key==="End")go(N-1);
+ else if(e.key==="f"||e.key==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+ else if(e.key==="s"||e.key==="S"){pw=open(location.pathname+"?presenter","eps_presenter","width=1000,height=720");}
+ else if(e.key==="b"||e.key==="B"){deck.style.visibility=deck.style.visibility==="hidden"?"":"hidden"}});
+addEventListener("message",e=>{const d=e.data||{};if(PV)return;if(d.cmd==="next")next();else if(d.cmd==="prev")prev();else if(d.cmd==="sync")render();else if(d.cmd==="go")go(d.i)});
+let tx=null;addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)dx<0?next():prev();tx=null});
+addEventListener("resize",()=>{fit();const h=H[S[cur].dataset.hook];h&&h.resize&&h.resize()});
+
+/* ================= shared helpers (from project page) ================= */
+const A="assets",VN={base:"Baseline",tr:"+ TR",ac:"+ AC",ours:"+ AC + TR (ours)"},mk=o=>`<span class="${o?"ok":"no"}">${o?"✓":"✗"}</span>`;
+function sync(g){const vs=[...g.querySelectorAll("video")];if(!vs.length)return;g.classList.add("sg");const tok=g._t=(g._t||0)+1;let ready=0,done=0;const go=()=>{if(g._t!==tok)return;done=0;vs.forEach(v=>{v.currentTime=0;v.play().catch(()=>{})})};
+ vs.forEach(v=>{v.muted=true;const r=()=>{if(++ready===vs.length)go()};v.readyState>=3?r():v.addEventListener("canplay",r,{once:true});v.addEventListener("ended",()=>{if(g._t===tok&&++done===vs.length)setTimeout(go,900)})})}
+function tabs(opts,cur0,cb){const d=document.createElement("div");d.className="tabs";opts.forEach(([k,l])=>{const b=document.createElement("button");b.innerHTML=l;b.className=k===cur0?"on":"";b.onclick=()=>{d.querySelector(".on")?.classList.remove("on");b.classList.add("on");b.blur();cb(k)};d.append(b)});return d}
+const M={real:{fruit_pi05_tr:false,fruit_pi05_ours:true,fruit_pi05_ac:true,fruit_groot_base:false,fruit_groot_tr:false,fruit_pi05_base:false,fruit_groot_ac:false,fruit_groot_ours:true,stack_pi05_base:false,stack_pi05_tr:true,stack_pi05_ac:true,stack_pi05_ours:true,stack_groot_base:false,stack_groot_tr:true,stack_groot_ours:true,stack_groot_ac:false,bottle_pi05_base:false,bottle_pi05_tr:false,bottle_pi05_ac:true,bottle_pi05_ours:true,bottle_groot_base:false,bottle_groot_tr:false,bottle_groot_ac:true,bottle_groot_ours:true},
+libero:[{id:"lib_libero_spatial_9_41",suite:"LIBERO-Spatial",prompt:"pick up the black bowl on the wooden cabinet and place it on the plate",ref:"Hume",ok:{ref:false,base:false,tr:false,ac:true,ours:true}},{id:"lib_libero_goal_3_45",suite:"LIBERO-Goal",prompt:"open the top drawer and put the bowl inside",ref:"Hume",ok:{ref:false,base:false,tr:true,ac:true,ours:true}},{id:"lib_libero_10_1_41",suite:"LIBERO-Long 1",prompt:"put both the cream cheese box and the butter in the basket",ref:"ResVLA",ok:{ref:false,base:false,tr:false,ac:true,ours:true}},{id:"lib_libero_10_0_18",suite:"LIBERO-Long 2",prompt:"put both the alphabet soup and the tomato sauce in the basket",ref:"ResVLA",ok:{ref:false,base:false,tr:false,ac:true,ours:true}}],
+simpler:[{id:"g2_google_vm_coke300_2",label:"Pick Coke Can",set:"vm",ok:{base:false,tr:true,ac:true,ours:true}},{id:"g2_google_vm_movenear300_6",label:"Move Near",set:"vm",ok:{base:false,tr:false,ac:true,ours:true}},{id:"g2_google_vm_drawer300_0",label:"Close Drawer",set:"vm",ok:{base:false,tr:false,ac:false,ours:true}},{id:"g2_google_va_coke300_4",label:"Pick Coke Can",set:"va",ok:{base:false,tr:true,ac:true,ours:true}},{id:"g2_google_va_movenear300_3",label:"Move Near",set:"va",ok:{base:false,tr:true,ac:true,ours:true}},{id:"g2_google_va_drawer300_0",label:"Close Drawer",set:"va",ok:{base:false,tr:true,ac:true,ours:true}},{id:"w2_PutSpoonOnTableCloth_0",label:"Put Spoon on Towel",set:"widowx",ok:{base:false,tr:false,ac:true,ours:true}},{id:"w2_PutCarrotOnPlate_1",label:"Put Carrot on Plate",set:"widowx",ok:{base:false,tr:false,ac:true,ours:true}},{id:"w2_PutEggplantInBasketScene-v0_0",label:"Put Eggplant in Basket",set:"widowx",ok:{base:false,tr:false,ac:true,ours:true}}]};
+const RT={fruit:["Sort items","Put the fruits in the basket on the left and the tools in the bowl on the right","2×"],stack:["Stack cubes","Stack the cubes","2×"],bottle:["Push bottle","Move the bottle next to the cube by pushing it","1×"]};
+function grid(el,items,cols,maxw){el.style.gridTemplateColumns=`repeat(${cols||items.length},minmax(0,1fr))`;if(maxw)el.style.maxWidth=maxw;el.style.margin="10px auto 0";
+ el.innerHTML=items.map(([s,l,o,us])=>`<div><video src="${s}" muted playsinline preload="auto"></video><span class="${us?"us":""}">${l} ${mk(o)}</span></div>`).join("");sync(el)}
+function shell(root){const row=document.createElement("div"),inst=document.createElement("p"),g=document.createElement("div");row.className="trow";inst.className="inst";g.className="vg sg";root.append(row,inst,g);return[row,inst,g]}
+
+/* LIBERO rollouts */
+H.libero={enter(s){const root=s.querySelector("#rollLib");if(root._b){sync(root.querySelector(".vg"));return}root._b=1;const[row,inst,g]=shell(root);let i=0;
+ const r=()=>{const e=M.libero[i];inst.textContent=`“${e.prompt}” · global view (top), wrist view (bottom) · 2× speed`;grid(g,["ref","base","tr","ac","ours"].map(v=>[`${A}/sim/${e.id}_${v}.mp4`,v=="ref"?e.ref:VN[v],e.ok[v],v=="ours"]),5,"1345px")};
+ row.append(tabs(M.libero.map((e,j)=>[j,e.suite]),0,k=>{i=k;r()}));r()}};
+/* SimplerEnv rollouts */
+H.simpler={enter(s){const root=s.querySelector("#rollSim");if(root._b){sync(root.querySelector(".vg"));return}root._b=1;const[row,inst,g]=shell(root);let st="vm",i=0,tt;
+ const L=()=>M.simpler.filter(e=>e.set==st),r=()=>{const e=L()[i];inst.textContent=`${e.label} · 2× speed`;grid(g,["base","tr","ac","ours"].map(v=>[`${A}/sim/${e.id}_${v}.mp4`,VN[v],e.ok[v],v=="ours"]),4)},
+ t2=()=>{const n=tabs(L().map((e,j)=>[j,e.label]),0,k=>{i=k;r()});tt?tt.replaceWith(n):row.append(n);tt=n};
+ row.append(tabs([["vm","Google Robot (VM)"],["va","Google Robot (VA)"],["widowx","WidowX"]],st,k=>{st=k;i=0;t2();r()}));t2();r()}};
+/* real robot rollouts */
+H.real={enter(s){const root=s.querySelector("#rollReal");if(root._b){sync(root.querySelector(".rr"));return}root._b=1;const row=document.createElement("div"),inst=document.createElement("p"),g=document.createElement("div");row.className="trow";inst.className="inst";g.className="rr sg";root.append(row,inst,g);let t="stack";
+ const r=()=>{inst.textContent=`“${RT[t][1]}” · ${RT[t][2]} speed`;g.innerHTML=[["pi05","π<sub>0.5</sub>"],["groot","GR00T N1.7"]].map(([m,n])=>`<b class="rl"><span>${n}</span></b><div class="vg">${["base","tr","ac","ours"].map(v=>`<div><video src="${A}/real/${t}_${m}_${v}.mp4" muted playsinline preload="auto" style="max-height:300px;object-fit:contain"></video><span class="${v=="ours"?"us":""}">${VN[v]} ${mk(M.real[`${t}_${m}_${v}`])}</span></div>`).join("")}</div>`).join("");sync(g)};
+ row.append(tabs(Object.entries(RT).map(([k,v])=>[k,v[0]]),t,k=>{t=k;r()}));r()}};
+
+/* observations: frame the matching panel of the figure */
+H.obs={step(k){const s=document.querySelector('[data-hook=obs]'),bx=s.querySelector("#obx"),cs=[...s.querySelectorAll(".ob")];cs.forEach((c,i)=>c.classList.toggle("cur",i==k-1));
+ if(k<1){bx.classList.remove("on");return}const[x,y,w,h]=cs[k-1].dataset.b.split(",").map(Number);Object.assign(bx.style,{left:x+"%",top:y+"%",width:w+"%",height:h+"%"});bx.classList.add("on")},enter(){this.step(step)}};
+/* method spotlight */
+H.method={step(k){const s=document.querySelector('[data-hook=method]'),hl=s.querySelector(".hl"),lab=s.querySelector(".lab"),ss=[...s.querySelectorAll(".s")],i=Math.min(k,4)-1;
+ s.querySelector(".st").classList.toggle("dim",i>=0&&k<=4);ss.forEach((x,j)=>x.classList.toggle("on",i==j&&k<=4));
+ if(i<0||k>4){hl.style.opacity=lab.style.opacity=0;return}const[x,y,w,h]=ss[i].dataset.r.split(",");Object.assign(hl.style,{left:x+"%",top:y+"%",width:w+"%",height:h+"%",opacity:1});
+ const R=+x>60;lab.classList.toggle("r",R);Object.assign(lab.style,{left:(R?+x+ +w:x)+"%",top:y+"%",opacity:1});lab.textContent=(i+1)+". "+ss[i].dataset.t}};
+
+/* noise matrix illustration */
+H.matrix={enter(s){const el=s.querySelector("#mx");if(el._b)return;el._b=1;let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},g=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.2832*rnd());
+ const Hh=10,d=6,E=[...Array(d)].map(()=>[...Array(Hh)].map(g)),mu=E.map(r=>r.reduce((a,b)=>a+b,0)/Hh),Et=E.map((r,i)=>r.map(v=>v-mu[i]));
+ const col=v=>{const a=Math.min(1,Math.abs(v)/2);return v>0?`rgba(232,89,12,${.12+.8*a})`:`rgba(36,104,232,${.12+.8*a})`},
+ G=(Mx,lbl,cols)=>`<div><div class="g" style="grid-template-columns:repeat(${cols},38px)">${Mx.flat().map(v=>`<i style="background:${col(v)}" title="${v.toFixed(2)}"></i>`).join("")}</div><div class="lb">${lbl}</div></div>`;
+ el.innerHTML=G(E,"\\(\\epsilon \\in \\mathbb{R}^{d\\times H}\\) &nbsp;(rows: action dims, columns: H = 10 steps)",Hh)+`<span class="eqt" style="font-size:24px">mean over \\(H\\) →</span>`+G(mu.map(v=>[v]),"\\(\\bar{\\epsilon} \\in \\mathbb{R}^{d}\\)",1)+`<span>⇒</span>`+G(Et,"\\(\\widetilde{\\epsilon} = \\epsilon - \\mathbf{1}\\bar{\\epsilon}^{\\top}\\) &nbsp;(TR: every row has mean 0)",Hh);tex(el);
+ el.querySelectorAll(".g").forEach(x=>x.style.gridAutoRows="38px")}};
+
+/* ================= real-robot charts (from project page) ================= */
+{const D={pi05:[[4,4,3,5],[1,2,2,4],[3,3,3,4],[0,0,0,0],[2,1,0,0],[3,3,4,4],[1,2,2,4],[2,4,2,3],[0,1,3,5],[4,5,5,5]],groot:[[2,1,4,5],[1,4,3,4],[2,2,4,3],[0,0,0,0],[0,0,0,0],[3,2,4,4],[2,3,2,3],[2,2,2,2],[0,2,0,4],[2,3,5,5]]},
+ GP=[["Pick & Place",0,3],["Hang",3,6],["Push",6,8],["Stack",8,10],["Average",0,10]],BC=["#c4c0b8","#c9efe7","#7dd9c5","#0d8a70"],BL=["Baseline","+ TR","+ AC","+ AC + TR (ours)"],
+ TN=["Place Fruits","Place Tools","Sort Items","Move Cup","Hang Cup","Rack Plate","Push Bottle","Push Cubes","Stack Cubes","Unstack Cubes"];
+ const radar=m=>{const W=380,Hh=300,cx=190,cy=152,R=108,r0=.22,an=i=>(-90+36*i)*Math.PI/180,pt=(i,v)=>[cx+R*(r0+(1-r0)*v/100)*Math.cos(an(i)),cy+R*(r0+(1-r0)*v/100)*Math.sin(an(i))],pg=f=>TN.map((_,i)=>pt(i,f(i)).map(n=>n.toFixed(1)).join()).join(" ");let s="";
+  const mid=k=>{const a=pt((k+9)%10,100),b=pt(k%10,100);return[(a[0]+b[0])/2,(a[1]+b[1])/2]};
+  GP.slice(0,4).forEach(([n,a,z],g)=>{const p=[mid(a),...Array.from({length:z-a},(_,i)=>pt(a+i,100)),mid(z),[cx,cy]];s+=`<polygon points="${p.map(q=>q.map(v=>v.toFixed(1)).join()).join(" ")}" fill="${g%2?"#f8fdfc":"#e9f8f5"}"/>`});
+  [0,50,100].forEach(v=>s+=`<polygon points="${pg(()=>v)}" fill="none" stroke="#cfdcd8" stroke-width="${v==100?1.2:.8}"/>`);TN.forEach((_,i)=>{const a=pt(i,0),b=pt(i,100);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#d9e4e0" stroke-width=".8"/>`});
+  [[0,"#8f8a82",.16,1.6],[3,BC[3],.22,2.2]].forEach(([j,c,o,w])=>{const f=i=>D[m][i][j]*20;s+=`<polygon points="${pg(f)}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;TN.forEach((n,i)=>{const q=pt(i,f(i));s+=`<circle cx="${q[0]}" cy="${q[1]}" r="3.2" fill="${c}" stroke="#fff" stroke-width="1"><title>${n} · ${BL[j]}: ${f(i)}%</title></circle>`})});
+  GP.slice(0,4).forEach(([n,a,z])=>{const q=(-90+36*((a+z-1)/2))*Math.PI/180;s+=`<text x="${cx+R*.63*Math.cos(q)}" y="${cy+R*.63*Math.sin(q)+4}" font-size="15" text-anchor="middle" class="ct1">${n}</text>`});
+  TN.forEach((n,i)=>{const c=Math.cos(an(i)),q=[cx+(R+9)*c,cy+(R+9)*Math.sin(an(i))];s+=`<text x="${q[0]}" y="${q[1]+(i==0?-1:i==5?10:4)}" font-size="14.5" text-anchor="${Math.abs(c)<.1?"middle":c>0?"start":"end"}">${n}</text>`});
+  return`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Real-robot success per task">${s}</svg>`};
+ const bars=m=>{const W=560,Hh=300,x0=34,y0=262,h=212,gw=(W-x0-14)/5;let s="";[0,25,50,75,100].forEach(v=>{const y=y0-h*v/100;s+=`<line x1="${x0}" x2="${W}" y1="${y}" y2="${y}" stroke="${v?"#e6efec":"#8fa09b"}"/><text x="${x0-7}" y="${y+4}" font-size="14" text-anchor="end" style="fill:#5c6b67">${v}</text>`});
+  GP.forEach(([n,a,z],i)=>{const gx=x0+gw*i+(i==4?14:0);if(i==4)s+=`<rect x="${gx}" y="${y0-h-26}" width="${gw}" height="${h+26}" fill="#e0f6f1" fill-opacity=".7" rx="8"/>`;for(let j=0;j<4;j++){const v=D[m].slice(a,z).reduce((p,r)=>p+r[j],0)/(z-a)*20,bw=20,x=gx+(gw-4*bw-6)/2+j*(bw+2),bh=Math.max(1.5,h*v/100),y=y0-bh,r=Math.min(4,bh);s+=`<path d="M${x} ${y0}V${y+r}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}V${y0}Z" fill="${BC[j]}"><title>${n} · ${BL[j]}: ${v.toFixed(1)}%</title></path><text x="${x+bw/2}" y="${y-5}" font-size="${i==4&&j==3?17:13.5}" font-weight="${j==3?700:400}" text-anchor="middle">${Math.round(v)}</text>`}
+   s+=`<text x="${gx+gw/2}" y="${y0+24}" font-size="17" font-weight="${i==4?700:400}" text-anchor="middle">${n}</text>`});return`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Real-robot success by category">${s}</svg>`};
+ const el=document.getElementById("rate"),row=document.createElement("div"),lg=document.createElement("div"),bx=document.createElement("div");row.className="trow";lg.className="lg";bx.className="bx";
+ lg.innerHTML=BL.map((l,i)=>`<span><i style="background:${BC[i]}"></i>${i==3?`<b>${l}</b>`:l}</span>`).join("");el.append(row,lg,bx);
+ const drawR=m=>bx.innerHTML=radar(m)+bars(m);row.append(tabs([["pi05","π<sub>0.5</sub>"],["groot","GR00T N1.7"]],"pi05",drawR));drawR("pi05")}
+
+/* ================= toy demo (from project page) ================= */
+{const Hh=16,K=4,C=["#ff7f0e","#2468e8","#2aa84a","#e0322c"],$=i=>document.getElementById(i),g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());let E,sg=1,hot=0;
+ const Sg=[...Array(Hh)].map((_,i)=>[...Array(Hh)].map((_,j)=>Math.exp(-((i-j)**2)/32)));
+ const mean=e=>[0,1].map(d=>e.reduce((s,v)=>s+v[d],0)/Hh);
+ function rs(){let bs=-1;for(let k=0;k<400;k++){const e=[...Array(K)].map(()=>[...Array(Hh)].map(()=>[g(),g()])),m=e.map(mean);let s=9;for(let a=0;a<K;a++)for(let b=0;b<a;b++)s=Math.min(s,Math.hypot(m[a][0]-m[b][0],m[a][1]-m[b][1]));s=Math.min(s,...m.map(v=>Math.hypot(...v)*1.2));if(s>bs){bs=s;E=e}}}
+ function ax(c){const r=Math.min(3,(devicePixelRatio||1)*scaleK),w=c.clientWidth;c.width=c.height=Math.round(w*r);const x=c.getContext("2d");x.scale(r,r);return[x,w]}
+ function star(x,a,b,r,c){x.beginPath();for(let i=0;i<10;i++){const q=i*Math.PI/5-Math.PI/2,R=i%2?r*.45:r;x.lineTo(a+R*Math.cos(q),b+R*Math.sin(q))}x.closePath();x.fillStyle=c;x.fill();x.strokeStyle="#fff";x.lineWidth=1.5;x.stroke()}
+ const dev=q=>{const a=[0,0];return q.map((_,i)=>{for(const d of[0,1])a[d]+=Sg[i].reduce((t,u,j)=>t+u*q[j][d],0);return[a[0],a[1]]})};
+ const NG=60,LV=[.18,.4,.62,.84],BW=.62;
+ function kde(x,e,w,s,col){const st=w/NG,F=[],ga=d=>e.map(v=>Array.from({length:NG+1},(_,i)=>{const p=d?(w/2-i*st)/s:(i*st-w/2)/s;return Math.exp(-((p-v[d])**2)/(2*BW*BW))})),X=ga(0),Y=ga(1);let mx=0;
+  for(let j=0;j<=NG;j++){F[j]=[];for(let i=0;i<=NG;i++){let f=0;for(let k=0;k<Hh;k++)f+=X[k][i]*Y[k][j];F[j][i]=f;mx=Math.max(mx,f)}}
+  LV.forEach(l=>{const L=l*mx,fill=new Path2D(),line=new Path2D();for(let j=0;j<NG;j++)for(let i=0;i<NG;i++){const c=[[i,j,F[j][i]],[i+1,j,F[j][i+1]],[i+1,j+1,F[j+1][i+1]],[i,j+1,F[j+1][i]]],pts=[],cr=[];for(let k=0;k<4;k++){const a=c[k],b=c[(k+1)%4];if(a[2]>=L)pts.push([a[0]*st,a[1]*st]);if((a[2]>=L)!==(b[2]>=L)){const u=(L-a[2])/(b[2]-a[2]),p=[(a[0]+u*(b[0]-a[0]))*st,(a[1]+u*(b[1]-a[1]))*st];pts.push(p);cr.push(p)}}
+   if(pts.length>2){fill.moveTo(...pts[0]);for(let k=1;k<pts.length;k++)fill.lineTo(...pts[k]);fill.closePath()}for(let k=0;k+1<cr.length;k+=2){line.moveTo(...cr[k]);line.lineTo(...cr[k+1])}}
+   x.fillStyle=col+"14";x.fill(fill);x.strokeStyle=col+"90";x.lineWidth=1.2;x.stroke(line)})}
+ function tdraw(){const al=$("rm").value/100;$("rmo").textContent=Math.round(al*100)+"%";$("rm").style.setProperty("--p",al*100+"%");const[x,w]=ax($("ca")),[y]=ax($("cb")),s=w/6.4;if(!w)return;
+  let mx=1,my=1;E.forEach(e=>dev(e).forEach(v=>{mx=Math.max(mx,Math.abs(v[0]));my=Math.max(my,Math.abs(v[1])*.8)}));const sc=Math.min(w*.0062,w*.38/mx,w*.36/my);
+  x.strokeStyle="#c0e3db";x.beginPath();x.moveTo(0,w/2);x.lineTo(w,w/2);x.moveTo(w/2,0);x.lineTo(w/2,w);x.stroke();
+  const Mm=E.map(e=>mean(e).map(v=>sg*(1-al)*v)),Dd=E.map(e=>{const m=mean(e);return e.map(v=>v.map((u,d)=>sg*(u-al*m[d])))}),at=v=>[w/2+v[0]*s,w/2-v[1]*s];
+  kde(x,Dd[hot],w,s,C[hot]);Dd[hot].forEach(v=>{x.beginPath();x.arc(...at(v),2.5,0,7);x.fillStyle=C[hot]+"b0";x.fill()});
+  Mm.forEach((m,k)=>k!=hot&&star(x,...at(m),9,C[k]));star(x,...at(Mm[hot]),11,C[hot]);
+  const mu=[...Array(Hh+1)].map((_,i)=>[w*.48+Math.sin(i/Hh*2.2)*w*.07,w*.92-i/Hh*w*.5]);let dr=0,d0=0;
+  y.beginPath();mu.forEach(p=>y.lineTo(...p));y.setLineDash([4,4]);y.strokeStyle="#1c2624";y.lineWidth=1.5;y.stroke();y.setLineDash([]);y.beginPath();y.arc(...mu[Hh],4.5,0,7);y.fillStyle="#1c2624";y.fill();
+  [0,1,2,3].sort((a,b)=>(a==hot)-(b==hot)).forEach(k=>{const Z=[[0,0],...dev(Dd[k])],pt=i=>[mu[i][0]+Z[i][0]*sc,mu[i][1]-Z[i][1]*sc*.8];y.globalAlpha=k==hot?1:.25;y.beginPath();mu.forEach((_,i)=>y.lineTo(...pt(i)));y.strokeStyle=C[k];y.lineWidth=2.8;y.lineJoin="round";y.stroke();y.beginPath();y.arc(...pt(Hh),5,0,7);y.fillStyle=C[k];y.fill();dr+=Math.hypot(...Z[Hh]);d0+=Math.hypot(...dev(E[k])[Hh-1])});y.globalAlpha=1;
+  $("o1").textContent=(dr/K/Hh).toFixed(2);$("o2").textContent=Math.round(dr/d0*100)+"%"}
+ const ch=$("chips");ch.innerHTML=C.map((c,k)=>`<button style="--c:${c}" aria-label="Show noise sample ${k+1}"></button>`).join("");
+ const pick=k=>{hot=k;[...ch.children].forEach((b,i)=>b.setAttribute("aria-pressed",i==k));tdraw()};
+ rs();[...ch.children].forEach((b,k)=>b.onclick=()=>pick(k));$("ca").onclick=$("cb").onclick=()=>pick((hot+1)%K);$("rm").oninput=tdraw;$("rs").onclick=()=>{rs();tdraw()};$("fl").onclick=e=>{sg*=-1;e.currentTarget.setAttribute("aria-pressed",sg<0);tdraw()};
+ H.toy={enter(){pick(hot)},resize:tdraw}}
+
+/* ================= flow-matching animation (native canvas) ================= */
+{const cv=document.getElementById("fmc"),ctx=cv.getContext("2d"),G="#0d8a70",B="#2468e8",O="#e8590c",MU="#4f6863",FONT='"Google Sans",Arial,sans-serif';
+ let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,gs=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.2832*rnd());
+ const DATA=[];for(let i=0;i<28;i++)DATA.push([-4.6+.28*gs(),(i<14?1.55:-1.55)+.28*gs()]);
+ // exact marginal flow-matching velocity for the toy data: v = E[eps - x0 | x_t = y]
+ const vel=(y,t)=>{t=Math.max(t,1e-3);const d=DATA.map(x=>((y[0]-(1-t)*x[0])**2+(y[1]-(1-t)*x[1])**2)/(2*t*t)),m=Math.min(...d),w=d.map(v=>Math.exp(m-v)),S=w.reduce((a,b)=>a+b);const v=[0,0];DATA.forEach((x,i)=>{for(const k of[0,1])v[k]+=w[i]/S*((y[k]-(1-t)*x[k])/t-x[k])});return v};
+ const integ=(e,n)=>{let y=e.slice();const P=[y.slice()];for(let i=0;i<n;i++){const v=vel(y,1-i/n);y=[y[0]-v[0]/n,y[1]-v[1]/n];P.push(y.slice())}return P};
+ const NZ=[...Array(240)].map(()=>[gs(),gs()]),FP=NZ.map(e=>integ(e,40));
+ const PAIRS=[...Array(36)].map((_,i)=>[DATA[(i*5)%28],NZ[i*3]]),X0=DATA[3],EP=[.55,-.35];
+ let E1=[.7,.9],E2=[.5,-1.1],P1=integ(E1,10),P2=integ(E2,10);
+ let W=0,Hh=0,sc=1,ox=0,oy=0,k=0,raf=0;const A={data:0,noise:0,pair:0,arrow:0,many:0,flow:0,h1:0,h2:0},TS=[0,0,0,0,0,0];
+ const tgt=k=>({data:k==0?1:k<4?.35:.95,noise:k==0?1:k<4?.28:.1,pair:k==1||k==2?1:0,arrow:k==2?1:0,many:k==3?1:0,flow:k>=4?1:0,h1:k>=4?1:0,h2:k>=5?1:0});
+ const P=q=>[ox+q[0]*sc,oy-q[1]*sc],cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=u=>u<.5?2*u*u:1-(-2*u+2)**2/2;
+ function resize(){const r=Math.min(3,(devicePixelRatio||1)*scaleK);W=cv.clientWidth;Hh=cv.clientHeight;if(!W)return;cv.width=W*r;cv.height=Hh*r;ctx.setTransform(r,0,0,r,0,0);
+  const Wp=W*.58;sc=Math.min(Wp/8.9,(Hh-70)/6.6);ox=(Wp-8.9*sc)/2+5.9*sc;oy=Hh/2-18}
+ const dot=(q,r,c,a=1,stroke)=>{ctx.globalAlpha=a;ctx.beginPath();ctx.arc(q[0],q[1],r,0,7);if(stroke){ctx.fillStyle="#fff";ctx.fill();ctx.lineWidth=stroke;ctx.strokeStyle=c;ctx.stroke()}else{ctx.fillStyle=c;ctx.fill()}};
+ const txt=(s,q,c,size=22,w=700,al="center",a=1,bg)=>{ctx.globalAlpha=a;ctx.font=`${w} ${size}px ${FONT}`;ctx.textAlign=al;ctx.textBaseline="middle";if(bg){const m=ctx.measureText(s).width;ctx.fillStyle="rgba(255,255,255,.9)";ctx.fillRect(q[0]-(al=="center"?m/2:al=="right"?m:0)-4,q[1]-size*.6,m+8,size*1.2)}ctx.fillStyle=c;ctx.fillText(s,q[0],q[1])};
+ const arrow=(a,b,c,w,al)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,h=16;ctx.globalAlpha=al;ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=w;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(b[0]-ux*h*.8,b[1]-uy*h*.8);ctx.stroke();ctx.beginPath();ctx.moveTo(...b);ctx.lineTo(b[0]-ux*h-uy*h*.55,b[1]-uy*h+ux*h*.55);ctx.lineTo(b[0]-ux*h+uy*h*.55,b[1]-uy*h-ux*h*.55);ctx.closePath();ctx.fill()};
+ function hpath(Pt,t0,now,a,lab,labDir){if(a<.01)return;const pr=cl((now-t0-250)/2600),n=Pt.length-1,m=pr*n,Q=Pt.map(P);
+  ctx.globalAlpha=a;ctx.strokeStyle=B;ctx.lineWidth=4;ctx.lineJoin="round";ctx.beginPath();ctx.moveTo(...Q[0]);for(let i=1;i<=Math.floor(m);i++)ctx.lineTo(...Q[i]);
+  if(m<n){const f=m-Math.floor(m),a0=Q[Math.floor(m)],b0=Q[Math.floor(m)+1];ctx.lineTo(a0[0]+(b0[0]-a0[0])*f,a0[1]+(b0[1]-a0[1])*f)}ctx.stroke();
+  for(let i=1;i<=Math.floor(m)&&i<n;i++)dot(Q[i],5.5,B,a);dot(Q[0],10,O,a);txt(lab,[Q[0][0]+22,Q[0][1]+labDir*22],O,26,700,"left",a);
+  if(pr>=1){dot(Q[n],11,B,a);txt("action",[Q[n][0],Q[n][1]-34],B,21,700,"center",a,1)}}
+ function draw(now){ctx.globalAlpha=1;ctx.clearRect(0,0,W,Hh);if(!W)return;
+  // noise cloud + data
+  for(let i=0;i<130;i++)dot(P(NZ[i]),3.4,O,A.noise*.65);
+  DATA.forEach(q=>dot(P(q),6.5,G,A.data));
+  txt("demo actions  x₀",P([-4.6,-2.75]),G,22,700,"center",Math.max(.5,A.data));txt("noise  ε ~ N(0, I)",P([0,-3.05]),O,22,700,"center",.95);
+  // many pairs
+  if(A.many>.01)PAIRS.forEach(([a,b],i)=>{const pr=cl(A.many*1.8-i/36*.8),pa=P(a),pb=P(b);ctx.globalAlpha=.32*A.many;ctx.strokeStyle=G;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(...pa);ctx.lineTo(pa[0]+(pb[0]-pa[0])*pr,pa[1]+(pb[1]-pa[1])*pr);ctx.stroke();
+   const ph=(now/1700+i*.137)%1;if(pr>=1)dot([pa[0]+(pb[0]-pa[0])*ph,pa[1]+(pb[1]-pa[1])*ph],3.6,G,.8*A.many)});
+  // one training pair
+  if(A.pair>.01){const a=P(X0),b=P(EP),f=A.pair;ctx.globalAlpha=f;ctx.setLineDash([9,8]);ctx.strokeStyle=MU;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f);ctx.stroke();ctx.setLineDash([]);
+   dot(a,11,G,f);dot(b,11,O,f);txt("x₀",[a[0]-24,a[1]-22],G,24,700,"center",f);txt("ε",[b[0]+22,b[1]-20],O,26,700,"center",f);
+   const t=.5-.42*Math.cos(now/1500),q=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];dot(q,9,G,f,3.5);txt(`x_t   (t = ${t.toFixed(2)})`,[q[0],q[1]+30],G,19,600,"center",f);
+   if(A.arrow>.01){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L,nx=uy,ny=-ux,s0=[q[0]+nx*22,q[1]+ny*22];arrow(s0,[s0[0]+ux*120,s0[1]+uy*120],G,5,A.arrow*f);txt("ε − x₀",[s0[0]+ux*60+nx*26,s0[1]+uy*60+ny*26],G,22,700,"center",A.arrow*f)}}
+  // inference: whole cloud flows
+  if(A.flow>.01){const u=((now-TS[4])/1000)%6,s=ease(cl((u-.5)/2.8)),fa=u<.5?u/.5:u>5.4?(6-u)/.6:1,c0=[232,89,12],c1=[36,104,232],col=`rgb(${c0.map((v,i)=>Math.round(v+(c1[i]-v)*s)).join()})`,ix=s*40,i0=Math.floor(ix),fr=ix-i0;
+   FP.forEach(path=>{const a=path[Math.min(i0,40)],b=path[Math.min(i0+1,40)];dot(P([a[0]+(b[0]-a[0])*fr,a[1]+(b[1]-a[1])*fr]),2.8,col,.38*A.flow*fa)})}
+  hpath(P1,TS[4],now,A.h1,"ε₁",-1);hpath(P2,TS[5],now,A.h2,"ε₂",1);ctx.globalAlpha=1}
+ function frame(now){const T=tgt(k);for(const key in A)A[key]+=(T[key]-A[key])*.085;draw(now);raf=requestAnimationFrame(frame)}
+ const panel=()=>{document.querySelectorAll("#fmw [data-s]").forEach(e=>{const[a,b]=e.dataset.s.split("-").map(Number);e.classList.toggle("show",k>=a&&k<=b)});document.querySelector("#fmw .ftr").classList.toggle("dim",k>=4)};
+ const pick=up=>{for(let n=0;n<200;n++){const e=[gs()*.9+.2,gs()*.9],Pt=integ(e,10);if((Pt[10][1]>0)===up&&Math.abs(e[1])>.35)return[e,Pt]}return up?[E1,P1]:[E2,P2]};
+ document.getElementById("fmrs").onclick=ev=>{ev.currentTarget.blur();[E1,P1]=pick(true);[E2,P2]=pick(false);const now=performance.now();TS[4]=now;TS[5]=now+1200};
+ window.FM={set(n){const now=performance.now();if(n>k)for(let j=k+1;j<=n;j++)TS[j]=now;k=n;panel()},start(){resize();if(!raf)raf=requestAnimationFrame(frame)},stop(){cancelAnimationFrame(raf);raf=0},resize};
+ H.fm={enter(){FM.start();FM.set(step)},step(n){FM.set(n)},leave(){FM.stop()},resize(){FM.resize()}};panel()}
+
+/* ================= theory animations ================= */
+{const HK=H,G="#0d8a70",B="#2468e8",O="#e8590c",INK="#0f312b",MU="#4f6863",FONT='"Google Sans",Arial,sans-serif';
+ let sd=5;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,gs=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.2832*rnd());
+ const eig=A=>{const n=A.length,a=A.map(r=>r.slice()),V=A.map((r,i)=>r.map((_,j)=>+(i==j)));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=a[p][q]**2;if(off<1e-20)break;
+   for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(a[p][q])<1e-14)continue;const th=(a[q][q]-a[p][p])/(2*a[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+    for(let k=0;k<n;k++){const x=a[k][p],y=a[k][q];a[k][p]=c*x-s*y;a[k][q]=s*x+c*y}for(let k=0;k<n;k++){const x=a[p][k],y=a[q][k];a[p][k]=c*x-s*y;a[q][k]=s*x+c*y}for(let k=0;k<n;k++){const x=V[k][p],y=V[k][q];V[k][p]=c*x-s*y;V[k][q]=s*x+c*y}}}
+  return[a.map((r,i)=>r[i]),V]};
+ const fn=(L,V,f)=>V.map((_,i)=>V.map((_,j)=>L.reduce((s,l,k)=>s+V[i][k]*f(l)*V[j][k],0)));const mv=(M,x)=>M.map(r=>r.reduce((s,v,j)=>s+v*x[j],0));
+ const kern=(H,ell,a)=>[...Array(H)].map((_,i)=>[...Array(H)].map((_,j)=>a*a*Math.exp(-((i-j)**2)/(2*ell*ell))+(i==j?1e-4:0)));
+ const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=u=>u<.5?2*u*u:1-(-2*u+2)**2/2;
+ function mk(id,draw){const cv=document.getElementById(id),ctx=cv.getContext("2d"),st={k:0,TS:[0,0,0,0,0],A:{},W:0,Hh:0,raf:0,cv,ctx};
+  st.resize=()=>{const r=Math.min(3,(devicePixelRatio||1)*scaleK);st.W=cv.clientWidth;st.Hh=cv.clientHeight;if(!st.W)return;cv.width=st.W*r;cv.height=st.Hh*r;ctx.setTransform(r,0,0,r,0,0)};
+  const fr=now=>{for(const key in st.T)st.A[key]=(st.A[key]??0)+(st.T[key](st.k)-(st.A[key]??0))*.09;ctx.globalAlpha=1;ctx.clearRect(0,0,st.W,st.Hh);if(st.W)draw(st,ctx,now);st.raf=requestAnimationFrame(fr)};
+  st.set=n=>{const now=performance.now();if(n>st.k)for(let j=st.k+1;j<=n;j++)st.TS[j]=now;else if(n<st.k)for(let j=n+1;j<=4;j++)st.TS[j]=0;st.k=n};
+  st.start=()=>{st.resize();if(!st.raf)st.raf=requestAnimationFrame(fr)};st.stop=()=>{cancelAnimationFrame(st.raf);st.raf=0};return st}
+ const txt=(c,s,x,y,col,size=18,w=600,al="left",a=1)=>{c.globalAlpha=a;c.font=`${w} ${size}px ${FONT}`;c.textAlign=al;c.textBaseline="middle";c.fillStyle=col;c.fillText(s,x,y)};
+ const poly=(c,P,col,w,a,dash)=>{if(a<.01)return;c.globalAlpha=a;c.strokeStyle=col;c.lineWidth=w;c.lineJoin="round";c.setLineDash(dash||[]);c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();c.setLineDash([])};
+ const dots=(c,P,col,r,a)=>{if(a<.01)return;c.globalAlpha=a;c.fillStyle=col;P.forEach(p=>{c.beginPath();c.arc(p[0],p[1],r,0,7);c.fill()})};
+ const mix=(a,b,u)=>{const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),A=h(a),Bc=h(b);return`rgb(${A.map((v,i)=>Math.round(v+(Bc[i]-v)*u))})`};
+ const arrow=(c,a,b,col,w,al)=>{if(al<.01)return;const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(L<2)return;const ux=dx/L,uy=dy/L,h=Math.min(16,L*.45);c.globalAlpha=al;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.lineCap="round";c.beginPath();c.moveTo(...a);c.lineTo(b[0]-ux*h*.8,b[1]-uy*h*.8);c.stroke();c.beginPath();c.moveTo(...b);c.lineTo(b[0]-ux*h-uy*h*.5,b[1]-uy*h+ux*h*.5);c.lineTo(b[0]-ux*h+uy*h*.5,b[1]-uy*h-ux*h*.5);c.closePath();c.fill()};
+
+ /* ---- A: noise -> action, y_t=(1-t)mu + C_t^{1/2} eps ---- */
+ {const H=10,Sg=kern(H,2.2,.75),[L,V]=eig(Sg),mu=[...Array(H)].map((_,i)=>1.25*Math.sin(Math.PI*(i+.6)/H*1.15)-.35);
+  const Ct12=t=>fn(L,V,l=>Math.sqrt((1-t)**2*l+t*t)),S12=fn(L,V,Math.sqrt);
+  sd=21;const eps=[...Array(H)].map(gs),eps2=[...Array(H)].map(gs),demos=[...Array(7)].map(()=>{const z=[...Array(H)].map(gs);return mv(S12,z).map((v,i)=>v+mu[i])});
+  const yt=(e,t)=>mv(Ct12(t),e).map((v,i)=>v+(1-t)*mu[i]),Y0=yt(eps,0),Y02=yt(eps2,0);
+  const st=mk("thAc",(st,c,now)=>{const{W,Hh,A}=st,px=i=>70+i/(H-1)*(W-110),py=v=>Hh*.5-v*Hh*.13,P=a=>a.map((v,i)=>[px(i),py(v)]);
+   c.globalAlpha=1;c.strokeStyle="#dfe9e6";c.lineWidth=1.5;for(let i=0;i<H;i++){c.beginPath();c.moveTo(px(i),Hh*.1);c.lineTo(px(i),Hh*.88);c.stroke()}
+   c.beginPath();c.moveTo(60,py(0));c.lineTo(W-30,py(0));c.strokeStyle="#c3d3cf";c.stroke();
+   for(let i=0;i<H;i++)txt(c,String(i+1),px(i),Hh*.92,MU,15,500,"center");txt(c,"time step (H = 10)",W/2,Hh*.97,MU,16,600,"center");txt(c,"one action dim",14,Hh*.06,MU,16,600,"left");
+   demos.forEach(d=>poly(c,P(d),G,2,.45*A.demo));poly(c,P(mu),INK,3,A.mu,[9,7]);
+   // morph
+   const pr=st.k>=3?1:st.k>=2?cl((now-st.TS[2]-300)/3200):0,t=st.k>=2?1-ease(pr):1;
+   if(st.k>=2)[.75,.5,.25].forEach(g=>{if(t<=g)poly(c,P(yt(eps,g)),mix(O,B,1-g),1.6,.35*A.eps)});
+   const cur=yt(eps,t),col=mix(O,B,1-t);poly(c,P(cur),col,3.5,A.eps);dots(c,P(cur),col,5,A.eps);
+   if(A.eps2>.01){const P2=P(Y02);poly(c,P(eps2),O,1.5,.35*A.eps2,[4,5]);poly(c,P2,"#7a5af0",3.5,A.eps2);dots(c,P2,"#7a5af0",5,A.eps2)}
+   // legend
+   let ly=Hh*.06;const lg=(col,s,a,dash)=>{if(a<.05)return;poly(c,[[W-250,ly],[W-215,ly]],col,3,a,dash);txt(c,s,W-205,ly,col==INK?INK:col,16,600,"left",a);ly+=24};
+   lg(INK,"mean μc",A.mu,[6,5]);lg(G,"demos ~ N(μc, Σc)",A.demo);lg(col,st.k>=2?`y_t   (t = ${t.toFixed(2)})`:"y₁ = ε  (noise)",A.eps);lg("#7a5af0","another noise → y₀",A.eps2)});
+  st.T={mu:()=>1,demo:k=>k<2?1:.6,eps:k=>k>=1?1:0,eps2:k=>k>=3?1:0};
+  const hlthA=n=>{[...document.querySelectorAll('[data-hook=thA] .ths .card')].forEach((c,i)=>{c.classList.toggle('cur',i==n);c.classList.toggle('past',i<n)})};
+  HK.thA={enter(){st.start();st.set(step);hlthA(step)},step(n){st.set(n);hlthA(n)},leave(){st.stop()},resize(){st.resize()}}}
+
+ /* ---- B: bias = s_c * ebar ---- */
+ const mkBias=(cid,hk,mp)=>{const H=10,tasks=[[.5,"#2468e8","task A"],[1.6,"#7a5af0","task B"],[4,"#0d8a70","task C"]].map(([ell,col,n])=>{const[L,V]=eig(kern(H,ell,1)),S=fn(L,V,Math.sqrt),w=S.map(r=>r.reduce((a,b)=>a+b,0)),s=w.reduce((a,b)=>a+b,0)/H;return{w,s,col,n}});
+  const eb=[.44,.26];sd=77;const samp=()=>{const z=[...Array(H)].map(()=>[gs(),gs()]),m=[0,1].map(d=>z.reduce((a,r)=>a+r[d],0)/H);return z.map(r=>[r[0]-m[0]+eb[0],r[1]-m[1]+eb[1]])};
+  const bias=(e,w)=>[0,1].map(d=>e.reduce((a,r,i)=>a+r[d]*w[i],0)/H),T1=tasks[1],S=[...Array(150)].map(samp),Bs=S.map(e=>bias(e,T1.w)),b0=bias(S[0],T1.w);
+  const st=mk(cid,(st,c,now)=>{const{W,Hh,A}=st,sc=Math.min(W*.5,Hh*.5)/1.75,o=[W*.5,Hh*.5],P=v=>[o[0]+v[0]*sc,o[1]-v[1]*sc];
+   c.globalAlpha=1;c.strokeStyle="#e4ecea";c.lineWidth=1.2;for(let g=-3;g<=3;g++){const a=P([g*.5,-1.6]),b=P([g*.5,1.6]),a2=P([-1.6,g*.5]),b2=P([1.6,g*.5]);c.beginPath();c.moveTo(...a);c.lineTo(...b);c.moveTo(...a2);c.lineTo(...b2);c.stroke()}
+   c.strokeStyle="#9fb2ad";c.lineWidth=1.6;c.beginPath();c.moveTo(...P([-1.7,0]));c.lineTo(...P([1.7,0]));c.moveTo(...P([0,-1.7]));c.lineTo(...P([0,1.7]));c.stroke();
+   txt(c,"action dim 1",P([1.7,0])[0],P([1.7,0])[1]+18,MU,15,600,"right");txt(c,"action dim 2",P([0,1.7])[0]+8,P([0,1.7])[1]+6,MU,15,600,"left");
+   txt(c,"μc (average action)",o[0]-12,o[1]+20,INK,16,700,"right");
+   const fl=st.k>=3?1-2*ease(cl((now-st.TS[3]-200)/1100)):1,E=[eb[0]*fl,eb[1]*fl];
+   if(A.line>.01){const u=Math.hypot(...eb),d=[eb[0]/u,eb[1]/u];poly(c,[P([-d[0]*1.75,-d[1]*1.75]),P([d[0]*1.75,d[1]*1.75])],O,1.8,.55*A.line,[7,7]);txt(c,"direction of ε̄",P([-d[0]*1.45,-d[1]*1.45])[0]+10,P([-d[0]*1.45,-d[1]*1.45])[1]+18,O,15,700,"left",A.line*.9)}
+   if(A.sc>.01){const n=st.k>=1?Math.floor(cl((now-st.TS[1]-200)/2200)*S.length):0,pts=Bs.slice(0,n).map(b=>P([b[0]*fl,b[1]*fl]));dots(c,pts,T1.col,3.4,.4*A.sc);
+    if(n>3&&st.k==1){const m=[0,1].map(d=>Bs.slice(0,n).reduce((a,b)=>a+b[d],0)/n);arrow(c,o,P(m),INK,4,A.sc);txt(c,`mean of ${n} biases`,P(m)[0]+16,P(m)[1]+30,INK,16,700,"left",A.sc)}}
+   if(A.one>.01){arrow(c,o,P(b0),T1.col,3.5,A.one);txt(c,"b_c(ε)  (one noise)",P(b0)[0]+12,P(b0)[1]+18,T1.col,17,700,"left",A.one)}
+   // tasks: longest first so all stay visible
+   [...tasks].reverse().forEach((tk,ri)=>{const i=2-ri,g=st.k>=2?cl((now-st.TS[2]-200-i*350)/700):0,a=A.tk*ease(g);if(a<.01)return;const tip=P([E[0]*tk.s,E[1]*tk.s]);arrow(c,o,tip,tk.col,6-i,a);dots(c,[tip],tk.col,5,a);
+    txt(c,tk.n.slice(-1),tip[0]+(fl>0?2:-2),tip[1]+(fl>0?-18:18),tk.col,17,800,"center",a)});
+   if(A.tk>.01){let ly=Hh*.08;tasks.forEach(tk=>{txt(c,`${tk.n}: s = ${tk.s.toFixed(2)}`,16,ly,tk.col,17,700,"left",A.tk);ly+=24})}
+   const sp=P(E);c.globalAlpha=1;c.beginPath();for(let i=0;i<10;i++){const q=i*Math.PI/5-Math.PI/2,R=i%2?6:14;c.lineTo(sp[0]+R*Math.cos(q),sp[1]+R*Math.sin(q))}c.closePath();c.fillStyle=O;c.fill();c.strokeStyle="#fff";c.lineWidth=2;c.stroke();
+   txt(c,fl>0?"ε̄":"−ε̄",sp[0]+(fl>0?-14:14),sp[1]+(fl>0?-18:20),O,22,800,fl>0?"right":"left");
+   dots(c,[o],INK,6,1);
+   if(st.k>=3)txt(c,"ε → −ε : every arrow flips",W-16,Hh*.08,O,18,700,"right",cl((now-st.TS[3])/600));
+   else if(st.k==2)txt(c,"same direction, different length",W-16,Hh*.08,INK,18,700,"right",A.tk)});
+  st.T={one:k=>k<1?1:0,sc:k=>k==1?1:0,line:k=>k>=1?1:0,tk:k=>k>=2?1:0};
+  const hl=n=>{[...document.querySelectorAll(`[data-hook=${hk}] .ths .card`)].forEach((c,i)=>{c.classList.toggle('cur',i==n);c.classList.toggle('past',i<n)})};
+  HK[hk]={enter(){st.start();st.set(mp(step));hl(step)},step(n){st.set(mp(n));hl(n)},leave(){st.stop()},resize(){st.resize()}}};
+ mkBias("thBc","thB",n=>n);mkBias("thCc","thC",n=>[0,0,2,3][n]??3);
+}
+
+/* ================= presenter view ================= */
+if(PV){document.body.classList.add("pv");document.getElementById("help").remove();const pv=document.getElementById("pv"),t0=Date.now();let st={cur:0,step:0};
+ const send=c=>window.opener&&window.opener.postMessage({cmd:c},"*");
+ const draw=()=>{const s=S[st.cur],nx=S[st.cur+1],nf=frags(s).length;pv.innerHTML=`<div class="top"><span>第 ${st.cur+1} / ${N} 張${nf?` · 步驟 ${st.step}/${nf}`:""}</span><span class="clk" id="clk"></span></div>
+  <h2>${s.dataset.title||""}</h2><div class="nt">${s.querySelector("aside.notes")?.innerHTML||"<i>（無講稿）</i>"}</div>
+  <div class="nx">下一張：${nx?nx.dataset.title:"（結束）"}</div><p style="margin-top:20px"><button id="bp">◀ 上一步</button><button id="bn">下一步 ▶</button></p>`;
+  pv.querySelector("#bp").onclick=()=>send("prev");pv.querySelector("#bn").onclick=()=>send("next");tick()};
+ const tick=()=>{const e=Math.floor((Date.now()-t0)/1000),c=document.getElementById("clk");if(c)c.textContent=`${String(Math.floor(e/60)).padStart(2,"0")}:${String(e%60).padStart(2,"0")}`};setInterval(tick,1000);
+ addEventListener("message",e=>{if(e.data&&"cur"in e.data){st=e.data;draw()}});
+ addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," ","ArrowDown"].includes(e.key)){e.preventDefault();send("next")}else if(["ArrowLeft","PageUp","ArrowUp"].includes(e.key)){e.preventDefault();send("prev")}});
+ draw();send("sync")}
+else{fit();const h0=parseInt(location.hash.slice(1));go(isNaN(h0)?0:h0-1)}
+</script></body></html>

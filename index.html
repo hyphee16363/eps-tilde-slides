@@ -265,42 +265,10 @@ aside.notes{display:none}
   <div class="card col f"><b>Flips sign with \(-\epsilon\)</b><span class="sm">Flip the noise, the average flips too. → explains Obs 2.</span></div>
   <div class="card col f"><b>Not zero</b><span class="sm">Averaging only 10 random numbers rarely gives 0 (typical size ≈ 0.32).</span></div>
  </div>
- <aside class="notes">雖然雜訊的期望值是零，但任何單一樣本只在 H=10 個時間步上取平均，平均值不會剛好是零，它的標準差是 1 除以根號 H，大約 0.32。這個時間平均向量 ε-bar 不管場景是什麼都一樣，而且雜訊取負號時它也跟著變號，剛好可以解釋前面兩個觀察。所以作者的假設是：雜訊的 temporal mean 決定了偏差的方向。</aside>
+ <aside class="notes">雖然雜訊的期望值是零，但任何單一樣本只在 H=10 個時間步上取平均，平均值不會剛好是零，它的標準差是 1 除以根號 H，大約 0.32。這個時間平均向量 ε-bar 不管場景是什麼都一樣，而且雜訊取負號時它也跟著變號，剛好可以解釋前面兩個觀察。所以作者的假設是：雜訊的 temporal mean 決定了偏差的方向。下一頁直接在真實模型上驗證。<br>（如果被問為什麼）論文 3.3 節有一個理論：假設動作是高斯分佈，可以推出偏移的期望值剛好跟雜訊的時間平均成正比，這次沒有放細節，有興趣可以看論文。</aside>
 </section>
 
 <!-- ============ 7. THEORY ============ -->
-
-
-
-
-<section class="slide" data-hook="thC" data-title="Theory" style="--sm:22px">
- <p class="kick">Analysis · theory</p><h2>Why? A simple Gaussian model explains both observations</h2>
- <div class="row thr" style="gap:30px">
-  <div class="col ths" style="flex:1;gap:12px;justify-content:center">
-   <div class="card"><span class="tag">① Assume</span><span class="sm">For the same input \(c\), demos differ a little but stay close to an <b>average path</b> \(\mu_c\). Nearby steps move <b>together</b> (\(\Sigma_c\)).</span>
-    <div class="eq">\(x_0\mid c\;\sim\;\mathcal{N}(\mu_c,\;\Sigma_c)\)</div></div>
-   <div class="card f"><span class="tag">② Solve flow matching exactly</span><span class="sm">Generated action = average + <b>smoothed noise</b>.</span>
-    <div class="eq" style="font-size:25px">\(y_0=\mu_c+\Sigma_c^{1/2}\,\epsilon\)</div></div>
-   <div class="card f"><span class="tag">③ Average shift over time</span><span class="sm">The shift \(b_c\) points along the <b>noise average</b> \(\bar{\epsilon}\), for <b>every task</b>. The task only sets the length \(s_c\). → <b>Obs 1</b></span>
-    <div class="eq" style="font-size:25px">\(\mathbb{E}[\,b_c\mid\bar{\epsilon}\,]=s_c\,\bar{\epsilon},\quad s_c>0\)</div></div>
-   <div class="card f"><span class="tag">④ Flip the noise</span><span class="sm">\(-\epsilon\) gives \(-\bar{\epsilon}\), so the shift <b>flips</b>. → <b>Obs 2</b></span></div>
-   <p class="xs mute" style="margin:0">Full derivation: paper Sec. 3.3 + Appendix A.</p>
-  </div>
-  <div class="col" style="flex:1.05;gap:10px;min-height:0">
-   <div class="thc" style="flex:1"><canvas id="thCc"></canvas></div>
-   <div class="sym"><b>Symbols</b>
-    <div>\(c\)</div><div>the input: camera images + instruction</div>
-    <div>\(\mu_c\)</div><div>average action for this input (average of the demos)</div>
-    <div>\(\Sigma_c\)</div><div>how strongly the \(H\) time steps move together</div>
-    <div>\(\epsilon,\ \bar{\epsilon}\)</div><div>starting noise; its average over the \(H\) steps</div>
-    <div>\(y_0\)</div><div>the generated action</div>
-    <div>\(b_c(\epsilon)\)</div><div><b>shift</b>: how far \(y_0\) is from \(\mu_c\), averaged over time (which way the whole action goes)</div>
-    <div>\(s_c\)</div><div>a positive number per task: how big the shift gets</div>
-   </div>
-  </div>
- </div>
- <aside class="notes">前一頁猜測是雜訊的時間平均決定方向，這頁用一個簡單的模型說明為什麼。<br>（①）假設：同一個任務的示範會圍繞一條平均軌跡 μc，有一點偏差；而且偏差是平滑的，手如果在某一步偏左，接下來幾步也會偏左，Σc 描述這種「時間步一起動」的關係。右邊是二維的動作平面，原點是平均動作；橘色星星是一個雜訊的時間平均 ε-bar，紫色箭頭是它造成的偏移。<br>（②）在這個假設下，flow matching 可以直接解出來：生成的動作 = 平均 + 被抹平的雜訊。抹平的意思是雜訊裡亂跳的部分被濾掉，但「整體偏正或偏負」的部分會留下來。<br>（③）把動作的偏移對時間取平均，算出來剛好是 s_c 乘上 ε-bar。方向只看 ε-bar，跟任務無關；任務只影響長度 s_c。右邊三個任務，方向一樣、長度不同，這就是觀察一。<br>（④）雜訊取負號，ε-bar 變號，偏移就反過來，這就是觀察二。<br>完整推導放在最後的 backup。被問 s_c 是什麼：1ᵀΣc^{1/2}1 / H，動作越平滑越大，最大是根號 H。下一頁用真實模型驗證。</aside>
-</section>
 
 <!-- ============ 8. VALIDATION ============ -->
 <section class="slide" data-title="Empirical validation">
@@ -320,7 +288,7 @@ aside.notes{display:none}
    <p class="cap">★ = noise average. Each trajectory moves toward its own ★.</p>
   </div>
  </div>
- <aside class="notes">雖然真實網路並不是高斯，理論還是對得很好：ε-bar 和跨條件平均後的 bias 之間的 cosine similarity，π0 是 0.98，π0.5 是 0.96，GR00T 是 0.87。圓點是位置維度，三角形是旋轉維度，都落在對角線上。右邊是三個雜訊樣本，星號標的是各自的時間平均，每條軌跡都朝自己星號的方向偏。</aside>
+ <aside class="notes">這頁在真實模型上驗證前一頁的猜測：ε-bar 和跨條件平均後的 bias 之間的 cosine similarity，π0 是 0.98，π0.5 是 0.96，GR00T 是 0.87。圓點是位置維度，三角形是旋轉維度，都落在對角線上。右邊是三個雜訊樣本，星號標的是各自的時間平均，每條軌跡都朝自己星號的方向偏。</aside>
 </section>
 
 <!-- ============ 9. TOY DEMO ============ -->
@@ -496,18 +464,16 @@ aside.notes{display:none}
   <div class="col" style="gap:16px">
    <div class="card"><span class="tag">Takeaways</span><ul class="sm">
     <li>The starting noise pushes VLA actions in a <b>fixed direction</b>: the direction of the noise's <b>average</b>.</li>
-    <li>A simple Gaussian model explains why.</li>
     <li><b>AC</b> (training) + <b>TR</b> (test time) remove it and raise success, in simulation and on real robots.</li>
     <li>TR is <b>free</b>. AC adds a little training cost.</li></ul></div>
   </div>
   <div class="col" style="gap:16px">
    <div class="card" style="background:#fff7f2;border-color:#ffd8c2"><span class="tag" style="background:#e8590c">Limitations (stated by the authors)</span><ul class="sm">
-    <li>The theory assumes simple Gaussian actions and a perfect model.</li>
     <li>AC makes training slower.</li>
     <li>It may reduce <b>useful variety</b> when a task has several good solutions.</li></ul></div>
   </div>
  </div>
- <aside class="notes">總結一下：初始雜訊會把 VLA 的動作推向固定方向，方向就是雜訊的時間平均；作者用一個簡單的高斯模型解釋原因，再用訓練時的 AC 和推論時的 TR 把它修掉，模擬和真實機器人上都有進步，而且 TR 幾乎零成本。限制是作者自己提到的三點：理論假設比較理想、AC 會讓訓練變慢、以及在有多種正確解法的任務上可能會降低動作的多樣性。</aside>
+ <aside class="notes">總結一下：初始雜訊會把 VLA 的動作推向固定方向，方向就是雜訊的時間平均；並在真實模型上驗證了這件事，再用訓練時的 AC 和推論時的 TR 把它修掉，模擬和真實機器人上都有進步，而且 TR 幾乎零成本。限制是作者自己提到的：AC 會讓訓練變慢，以及在有多種正確解法的任務上可能會降低動作的多樣性。</aside>
 </section>
 
 <!-- ============ 25. THANKS ============ -->
@@ -688,56 +654,6 @@ H.matrix={enter(s){const el=s.querySelector("#mx");if(el._b)return;el._b=1;let s
  document.getElementById("fmrs").onclick=ev=>{ev.currentTarget.blur();[E1,P1]=pick(true);[E2,P2]=pick(false);const now=performance.now();TS[4]=now;TS[5]=now+1200};
  window.FM={set(n){const now=performance.now();if(n>k)for(let j=k+1;j<=n;j++)TS[j]=now;k=n;panel()},start(){resize();if(!raf)raf=requestAnimationFrame(frame)},stop(){cancelAnimationFrame(raf);raf=0},resize};
  H.fm={enter(){FM.start();FM.set(step)},step(n){FM.set(n)},leave(){FM.stop()},resize(){FM.resize()}};panel()}
-
-/* ================= theory animations ================= */
-{const HK=H,G="#0d8a70",B="#2468e8",O="#e8590c",INK="#0f312b",MU="#4f6863",FONT='"Google Sans",Arial,sans-serif';
- let sd=5;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,gs=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.2832*rnd());
- const eig=A=>{const n=A.length,a=A.map(r=>r.slice()),V=A.map((r,i)=>r.map((_,j)=>+(i==j)));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=a[p][q]**2;if(off<1e-20)break;
-   for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(a[p][q])<1e-14)continue;const th=(a[q][q]-a[p][p])/(2*a[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
-    for(let k=0;k<n;k++){const x=a[k][p],y=a[k][q];a[k][p]=c*x-s*y;a[k][q]=s*x+c*y}for(let k=0;k<n;k++){const x=a[p][k],y=a[q][k];a[p][k]=c*x-s*y;a[q][k]=s*x+c*y}for(let k=0;k<n;k++){const x=V[k][p],y=V[k][q];V[k][p]=c*x-s*y;V[k][q]=s*x+c*y}}}
-  return[a.map((r,i)=>r[i]),V]};
- const fn=(L,V,f)=>V.map((_,i)=>V.map((_,j)=>L.reduce((s,l,k)=>s+V[i][k]*f(l)*V[j][k],0)));const mv=(M,x)=>M.map(r=>r.reduce((s,v,j)=>s+v*x[j],0));
- const kern=(H,ell,a)=>[...Array(H)].map((_,i)=>[...Array(H)].map((_,j)=>a*a*Math.exp(-((i-j)**2)/(2*ell*ell))+(i==j?1e-4:0)));
- const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=u=>u<.5?2*u*u:1-(-2*u+2)**2/2;
- function mk(id,draw){const cv=document.getElementById(id),ctx=cv.getContext("2d"),st={k:0,TS:[0,0,0,0,0],A:{},W:0,Hh:0,raf:0,cv,ctx};
-  st.resize=()=>{const r=Math.min(3,(devicePixelRatio||1)*scaleK);st.W=cv.clientWidth;st.Hh=cv.clientHeight;if(!st.W)return;cv.width=st.W*r;cv.height=st.Hh*r;ctx.setTransform(r,0,0,r,0,0)};
-  const fr=now=>{for(const key in st.T)st.A[key]=(st.A[key]??0)+(st.T[key](st.k)-(st.A[key]??0))*.09;ctx.globalAlpha=1;ctx.clearRect(0,0,st.W,st.Hh);if(st.W)draw(st,ctx,now);st.raf=requestAnimationFrame(fr)};
-  st.set=n=>{const now=performance.now();if(n>st.k)for(let j=st.k+1;j<=n;j++)st.TS[j]=now;else if(n<st.k)for(let j=n+1;j<=4;j++)st.TS[j]=0;st.k=n};
-  st.start=()=>{st.resize();if(!st.raf)st.raf=requestAnimationFrame(fr)};st.stop=()=>{cancelAnimationFrame(st.raf);st.raf=0};return st}
- const txt=(c,s,x,y,col,size=18,w=600,al="left",a=1)=>{c.globalAlpha=a;c.font=`${w} ${size}px ${FONT}`;c.textAlign=al;c.textBaseline="middle";c.fillStyle=col;c.fillText(s,x,y)};
- const poly=(c,P,col,w,a,dash)=>{if(a<.01)return;c.globalAlpha=a;c.strokeStyle=col;c.lineWidth=w;c.lineJoin="round";c.setLineDash(dash||[]);c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();c.setLineDash([])};
- const dots=(c,P,col,r,a)=>{if(a<.01)return;c.globalAlpha=a;c.fillStyle=col;P.forEach(p=>{c.beginPath();c.arc(p[0],p[1],r,0,7);c.fill()})};
- const mix=(a,b,u)=>{const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),A=h(a),Bc=h(b);return`rgb(${A.map((v,i)=>Math.round(v+(Bc[i]-v)*u))})`};
- const arrow=(c,a,b,col,w,al)=>{if(al<.01)return;const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(L<2)return;const ux=dx/L,uy=dy/L,h=Math.min(16,L*.45);c.globalAlpha=al;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.lineCap="round";c.beginPath();c.moveTo(...a);c.lineTo(b[0]-ux*h*.8,b[1]-uy*h*.8);c.stroke();c.beginPath();c.moveTo(...b);c.lineTo(b[0]-ux*h-uy*h*.5,b[1]-uy*h+ux*h*.5);c.lineTo(b[0]-ux*h+uy*h*.5,b[1]-uy*h-ux*h*.5);c.closePath();c.fill()};
-
- /* ---- B: bias = s_c * ebar ---- */
- const mkBias=(cid,hk,mp)=>{const H=10,tasks=[[.5,"#2468e8","task A"],[1.6,"#7a5af0","task B"],[4,"#0d8a70","task C"]].map(([ell,col,n])=>{const[L,V]=eig(kern(H,ell,1)),S=fn(L,V,Math.sqrt),w=S.map(r=>r.reduce((a,b)=>a+b,0)),s=w.reduce((a,b)=>a+b,0)/H;return{w,s,col,n}});
-  const eb=[.44,.26];sd=77;const samp=()=>{const z=[...Array(H)].map(()=>[gs(),gs()]),m=[0,1].map(d=>z.reduce((a,r)=>a+r[d],0)/H);return z.map(r=>[r[0]-m[0]+eb[0],r[1]-m[1]+eb[1]])};
-  const bias=(e,w)=>[0,1].map(d=>e.reduce((a,r,i)=>a+r[d]*w[i],0)/H),T1=tasks[1],S=[...Array(150)].map(samp),Bs=S.map(e=>bias(e,T1.w)),b0=bias(S[0],T1.w);
-  const st=mk(cid,(st,c,now)=>{const{W,Hh,A}=st,sc=Math.min(W*.5,Hh*.5)/1.75,o=[W*.5,Hh*.5],P=v=>[o[0]+v[0]*sc,o[1]-v[1]*sc];
-   c.globalAlpha=1;c.strokeStyle="#e4ecea";c.lineWidth=1.2;for(let g=-3;g<=3;g++){const a=P([g*.5,-1.6]),b=P([g*.5,1.6]),a2=P([-1.6,g*.5]),b2=P([1.6,g*.5]);c.beginPath();c.moveTo(...a);c.lineTo(...b);c.moveTo(...a2);c.lineTo(...b2);c.stroke()}
-   c.strokeStyle="#9fb2ad";c.lineWidth=1.6;c.beginPath();c.moveTo(...P([-1.7,0]));c.lineTo(...P([1.7,0]));c.moveTo(...P([0,-1.7]));c.lineTo(...P([0,1.7]));c.stroke();
-   txt(c,"action dim 1",P([1.7,0])[0],P([1.7,0])[1]+18,MU,15,600,"right");txt(c,"action dim 2",P([0,1.7])[0]+8,P([0,1.7])[1]+6,MU,15,600,"left");
-   txt(c,"μc (average action)",o[0]-12,o[1]+20,INK,16,700,"right");
-   const fl=st.k>=3?1-2*ease(cl((now-st.TS[3]-200)/1100)):1,E=[eb[0]*fl,eb[1]*fl];
-   if(A.line>.01){const u=Math.hypot(...eb),d=[eb[0]/u,eb[1]/u];poly(c,[P([-d[0]*1.75,-d[1]*1.75]),P([d[0]*1.75,d[1]*1.75])],O,1.8,.55*A.line,[7,7]);txt(c,"direction of ε̄",P([-d[0]*1.45,-d[1]*1.45])[0]+10,P([-d[0]*1.45,-d[1]*1.45])[1]+18,O,15,700,"left",A.line*.9)}
-   if(A.sc>.01){const n=st.k>=1?Math.floor(cl((now-st.TS[1]-200)/2200)*S.length):0,pts=Bs.slice(0,n).map(b=>P([b[0]*fl,b[1]*fl]));dots(c,pts,T1.col,3.4,.4*A.sc);
-    if(n>3&&st.k==1){const m=[0,1].map(d=>Bs.slice(0,n).reduce((a,b)=>a+b[d],0)/n);arrow(c,o,P(m),INK,4,A.sc);txt(c,`mean of ${n} biases`,P(m)[0]+16,P(m)[1]+30,INK,16,700,"left",A.sc)}}
-   if(A.one>.01){arrow(c,o,P(b0),T1.col,3.5,A.one);txt(c,"b_c(ε)  (one noise)",P(b0)[0]+12,P(b0)[1]+18,T1.col,17,700,"left",A.one)}
-   // tasks: longest first so all stay visible
-   [...tasks].reverse().forEach((tk,ri)=>{const i=2-ri,g=st.k>=2?cl((now-st.TS[2]-200-i*350)/700):0,a=A.tk*ease(g);if(a<.01)return;const tip=P([E[0]*tk.s,E[1]*tk.s]);arrow(c,o,tip,tk.col,6-i,a);dots(c,[tip],tk.col,5,a);
-    txt(c,tk.n.slice(-1),tip[0]+(fl>0?2:-2),tip[1]+(fl>0?-18:18),tk.col,17,800,"center",a)});
-   if(A.tk>.01){let ly=Hh*.08;tasks.forEach(tk=>{txt(c,`${tk.n}: s = ${tk.s.toFixed(2)}`,16,ly,tk.col,17,700,"left",A.tk);ly+=24})}
-   const sp=P(E);c.globalAlpha=1;c.beginPath();for(let i=0;i<10;i++){const q=i*Math.PI/5-Math.PI/2,R=i%2?6:14;c.lineTo(sp[0]+R*Math.cos(q),sp[1]+R*Math.sin(q))}c.closePath();c.fillStyle=O;c.fill();c.strokeStyle="#fff";c.lineWidth=2;c.stroke();
-   txt(c,fl>0?"ε̄":"−ε̄",sp[0]+(fl>0?-14:14),sp[1]+(fl>0?-18:20),O,22,800,fl>0?"right":"left");
-   dots(c,[o],INK,6,1);
-   if(st.k>=3)txt(c,"ε → −ε : every arrow flips",W-16,Hh*.08,O,18,700,"right",cl((now-st.TS[3])/600));
-   else if(st.k==2)txt(c,"same direction, different length",W-16,Hh*.08,INK,18,700,"right",A.tk)});
-  st.T={one:k=>k<1?1:0,sc:k=>k==1?1:0,line:k=>k>=1?1:0,tk:k=>k>=2?1:0};
-  const hl=n=>{[...document.querySelectorAll(`[data-hook=${hk}] .ths .card`)].forEach((c,i)=>{c.classList.toggle('cur',i==n);c.classList.toggle('past',i<n)})};
-  HK[hk]={enter(){st.start();st.set(mp(step));hl(step)},step(n){st.set(mp(n));hl(n)},leave(){st.stop()},resize(){st.resize()}}};
- mkBias("thCc","thC",n=>[0,0,2,3][n]??3);
-}
 
 /* ================= presenter view ================= */
 if(PV){document.body.classList.add("pv");document.getElementById("help").remove();const pv=document.getElementById("pv"),t0=Date.now();let st={cur:0,step:0};

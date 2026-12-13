@@ -471,11 +471,10 @@ aside.notes{display:none}
   <div class="col" style="flex:1;gap:14px;justify-content:center">
    <div class="card" style="background:#fff7f2;border-color:#ffd8c2"><span class="tag" style="background:#e8590c">Limitations</span><ul class="sm">
     <li>AC makes training slower (two passes per sample).</li>
-    <li>It may reduce <b>useful variety</b> when a task has several good solutions.</li>
-    <li>Gains are uneven: a few tasks get worse, and skills the model never learned (e.g. <b>Hang</b>) stay hard.</li></ul></div>
+    <li>It may reduce <b>useful variety</b> when a task has several good solutions.</li></ul></div>
   </div>
  </div>
- <aside class="notes">總結四點。<br>問題：flow-based 的 VLA 對起始雜訊很敏感，一段動作偏掉就會改變場景，錯誤會一路累積。<br>發現：同一個雜訊在不同任務都會往同一個方向推，取負號就反過來；這個方向跟雜訊在時間上的平均 ε-bar 一致，在 π0、π0.5、GR00T 上的 cosine similarity 是 0.87 到 0.98。<br>方法：推論時用 TR 把 ε-bar 減掉，只有一行程式、沒有額外成本；訓練時用 AC，讓模型對 ε 和 −ε 給出一樣的動作。<br>結果：LIBERO 從 93.8 到 98.6，LIBERO-Plus 從 71.8 到 77.3，真實機器人 π0.5 從 40% 到 68%，GR00T 從 28% 到 60%。<br>限制：作者提到 AC 會讓訓練變慢，也可能在有多種正確做法的任務上降低多樣性。另外從結果看，進步不是每個任務都有，少數任務會變差，像 Hang 這種模型本來就沒學會的技能，修掉偏移也沒用。</aside>
+ <aside class="notes">總結四點。<br>問題：flow-based 的 VLA 對起始雜訊很敏感，一段動作偏掉就會改變場景，錯誤會一路累積。<br>發現：同一個雜訊在不同任務都會往同一個方向推，取負號就反過來；這個方向跟雜訊在時間上的平均 ε-bar 一致，在 π0、π0.5、GR00T 上的 cosine similarity 是 0.87 到 0.98。<br>方法：推論時用 TR 把 ε-bar 減掉，只有一行程式、沒有額外成本；訓練時用 AC，讓模型對 ε 和 −ε 給出一樣的動作。<br>結果：LIBERO 從 93.8 到 98.6，LIBERO-Plus 從 71.8 到 77.3，真實機器人 π0.5 從 40% 到 68%，GR00T 從 28% 到 60%。<br>限制：作者提到 AC 會讓訓練變慢，也可能在有多種正確做法的任務上降低多樣性。</aside>
 </section>
 
 <!-- ============ 25. THANKS ============ -->

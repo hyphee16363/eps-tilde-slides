@@ -112,6 +112,7 @@ body.pv{overflow:auto;background:#0f1f1c;color:#e9f5f2}body.pv #deck{display:non
 .thc{flex:1.05;position:relative;min-height:0;align-self:stretch}.thc canvas{position:absolute;inset:0;width:100%;height:100%}
 .thr .card.f{opacity:.0}.thr .card.f.vis{opacity:1}
 .ths .card{transition:opacity .4s,border-color .4s,box-shadow .4s}.ths .card.past,.thr .ths .card.f.vis.past{opacity:.42}.ths .card.cur{border-color:var(--mint);box-shadow:0 4px 16px #0b5c4a1c}
+.sym{flex:none;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;background:#f6faf9;border:1.5px solid var(--line);border-radius:14px;padding:10px 18px;font-size:17px;line-height:1.3;align-items:baseline}.sym>b{grid-column:1/-1;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--deep)}.sym>div:nth-child(even){text-align:right;font-size:19px}
 aside.notes{display:none}
 #help{position:fixed;right:14px;bottom:12px;color:#ffffff55;font:13px var(--s);pointer-events:none}
 @media print{@page{size:1600px 900px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#deck{position:static;transform:none!important;width:1600px;height:auto}
@@ -276,16 +277,27 @@ aside.notes{display:none}
  <p class="kick">Analysis · theory</p><h2>Why? A simple Gaussian model explains both observations</h2>
  <div class="row thr" style="gap:30px">
   <div class="col ths" style="flex:1;gap:12px;justify-content:center">
-   <div class="card"><span class="tag">① Assume</span><span class="sm">Demos scatter around an <b>average path</b> \(\mu_c\). Nearby time steps move <b>together</b> (\(\Sigma_c\)).</span>
+   <div class="card"><span class="tag">① Assume</span><span class="sm">For the same input \(c\), demos differ a little but stay close to an <b>average path</b> \(\mu_c\). Nearby steps move <b>together</b> (\(\Sigma_c\)).</span>
     <div class="eq">\(x_0\mid c\;\sim\;\mathcal{N}(\mu_c,\;\Sigma_c)\)</div></div>
    <div class="card f"><span class="tag">② Solve flow matching exactly</span><span class="sm">Generated action = average + <b>smoothed noise</b>.</span>
     <div class="eq" style="font-size:25px">\(y_0=\mu_c+\Sigma_c^{1/2}\,\epsilon\)</div></div>
-   <div class="card f"><span class="tag">③ Average shift over time</span><span class="sm">It points along the <b>noise average</b> \(\bar{\epsilon}\), for <b>every task</b>. The task only sets the length. → <b>Obs 1</b></span>
+   <div class="card f"><span class="tag">③ Average shift over time</span><span class="sm">The shift \(b_c\) points along the <b>noise average</b> \(\bar{\epsilon}\), for <b>every task</b>. The task only sets the length \(s_c\). → <b>Obs 1</b></span>
     <div class="eq" style="font-size:25px">\(\mathbb{E}[\,b_c\mid\bar{\epsilon}\,]=s_c\,\bar{\epsilon},\quad s_c>0\)</div></div>
    <div class="card f"><span class="tag">④ Flip the noise</span><span class="sm">\(-\epsilon\) gives \(-\bar{\epsilon}\), so the shift <b>flips</b>. → <b>Obs 2</b></span></div>
    <p class="xs mute" style="margin:0">Full derivation: backup slides, or paper Sec. 3.3 + Appendix A.</p>
   </div>
-  <div class="thc"><canvas id="thCc"></canvas></div>
+  <div class="col" style="flex:1.05;gap:10px;min-height:0">
+   <div class="thc" style="flex:1"><canvas id="thCc"></canvas></div>
+   <div class="sym"><b>Symbols</b>
+    <div>\(c\)</div><div>the input: camera images + instruction</div>
+    <div>\(\mu_c\)</div><div>average action for this input (average of the demos)</div>
+    <div>\(\Sigma_c\)</div><div>how strongly the \(H\) time steps move together</div>
+    <div>\(\epsilon,\ \bar{\epsilon}\)</div><div>starting noise; its average over the \(H\) steps</div>
+    <div>\(y_0\)</div><div>the generated action</div>
+    <div>\(b_c(\epsilon)\)</div><div><b>shift</b>: how far \(y_0\) is from \(\mu_c\), averaged over time (which way the whole action goes)</div>
+    <div>\(s_c\)</div><div>a positive number per task: how big the shift gets</div>
+   </div>
+  </div>
  </div>
  <aside class="notes">前一頁猜測是雜訊的時間平均決定方向，這頁用一個簡單的模型說明為什麼。<br>（①）假設：同一個任務的示範會圍繞一條平均軌跡 μc，有一點偏差；而且偏差是平滑的，手如果在某一步偏左，接下來幾步也會偏左，Σc 描述這種「時間步一起動」的關係。右邊是二維的動作平面，原點是平均動作；橘色星星是一個雜訊的時間平均 ε-bar，紫色箭頭是它造成的偏移。<br>（②）在這個假設下，flow matching 可以直接解出來：生成的動作 = 平均 + 被抹平的雜訊。抹平的意思是雜訊裡亂跳的部分被濾掉，但「整體偏正或偏負」的部分會留下來。<br>（③）把動作的偏移對時間取平均，算出來剛好是 s_c 乘上 ε-bar。方向只看 ε-bar，跟任務無關；任務只影響長度 s_c。右邊三個任務，方向一樣、長度不同，這就是觀察一。<br>（④）雜訊取負號，ε-bar 變號，偏移就反過來，這就是觀察二。<br>完整推導放在最後的 backup。被問 s_c 是什麼：1ᵀΣc^{1/2}1 / H，動作越平滑越大，最大是根號 H。下一頁用真實模型驗證。</aside>
 </section>

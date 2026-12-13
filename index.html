@@ -458,22 +458,24 @@ aside.notes{display:none}
 </section>
 
 <!-- ============ 23. CONCLUSION ============ -->
-<section class="slide" data-title="Conclusion" style="--sm:28px">
+<section class="slide" data-title="Conclusion" style="--sm:23px">
  <p class="kick">Summary</p><h2>Conclusion &amp; limitations</h2>
- <div class="row" style="gap:36px">
-  <div class="col" style="gap:16px">
+ <div class="row" style="gap:32px">
+  <div class="col" style="flex:1.35;gap:14px;justify-content:center">
    <div class="card"><span class="tag">Takeaways</span><ul class="sm">
-    <li>The starting noise pushes VLA actions in a <b>fixed direction</b>: the direction of the noise's <b>average</b>.</li>
-    <li><b>AC</b> (training) + <b>TR</b> (test time) remove it and raise success, in simulation and on real robots.</li>
-    <li>TR is <b>free</b>. AC adds a little training cost.</li></ul></div>
+    <li><b>Problem:</b> flow-based VLAs are sensitive to the starting noise \(\epsilon\). One bad action chunk changes the scene, and errors add up.</li>
+    <li><b>Finding:</b> the same noise pushes actions the <b>same way</b> in every task, and \(-\epsilon\) pushes the opposite way. The direction follows the <b>noise average over time</b> \(\bar{\epsilon}\) (cosine 0.87–0.98 on π<sub>0</sub>, π<sub>0.5</sub>, GR00T).</li>
+    <li><b>Fix:</b> <b>TR</b> removes \(\bar{\epsilon}\) at test time (one line, no extra cost). <b>AC</b> trains the model to give the same action for \(\epsilon\) and \(-\epsilon\).</li>
+    <li><b>Results:</b> LIBERO 93.8 → 98.6, LIBERO-Plus 71.8 → 77.3, real robot 40 → 68% (π<sub>0.5</sub>) and 28 → 60% (GR00T).</li></ul></div>
   </div>
-  <div class="col" style="gap:16px">
-   <div class="card" style="background:#fff7f2;border-color:#ffd8c2"><span class="tag" style="background:#e8590c">Limitations (stated by the authors)</span><ul class="sm">
-    <li>AC makes training slower.</li>
-    <li>It may reduce <b>useful variety</b> when a task has several good solutions.</li></ul></div>
+  <div class="col" style="flex:1;gap:14px;justify-content:center">
+   <div class="card" style="background:#fff7f2;border-color:#ffd8c2"><span class="tag" style="background:#e8590c">Limitations</span><ul class="sm">
+    <li>AC makes training slower (two passes per sample).</li>
+    <li>It may reduce <b>useful variety</b> when a task has several good solutions.</li>
+    <li>Gains are uneven: a few tasks get worse, and skills the model never learned (e.g. <b>Hang</b>) stay hard.</li></ul></div>
   </div>
  </div>
- <aside class="notes">總結一下：初始雜訊會把 VLA 的動作推向固定方向，方向就是雜訊的時間平均；並在真實模型上驗證了這件事，再用訓練時的 AC 和推論時的 TR 把它修掉，模擬和真實機器人上都有進步，而且 TR 幾乎零成本。限制是作者自己提到的：AC 會讓訓練變慢，以及在有多種正確解法的任務上可能會降低動作的多樣性。</aside>
+ <aside class="notes">總結四點。<br>問題：flow-based 的 VLA 對起始雜訊很敏感，一段動作偏掉就會改變場景，錯誤會一路累積。<br>發現：同一個雜訊在不同任務都會往同一個方向推，取負號就反過來；這個方向跟雜訊在時間上的平均 ε-bar 一致，在 π0、π0.5、GR00T 上的 cosine similarity 是 0.87 到 0.98。<br>方法：推論時用 TR 把 ε-bar 減掉，只有一行程式、沒有額外成本；訓練時用 AC，讓模型對 ε 和 −ε 給出一樣的動作。<br>結果：LIBERO 從 93.8 到 98.6，LIBERO-Plus 從 71.8 到 77.3，真實機器人 π0.5 從 40% 到 68%，GR00T 從 28% 到 60%。<br>限制：作者提到 AC 會讓訓練變慢，也可能在有多種正確做法的任務上降低多樣性。另外從結果看，進步不是每個任務都有，少數任務會變差，像 Hang 這種模型本來就沒學會的技能，修掉偏移也沒用。</aside>
 </section>
 
 <!-- ============ 25. THANKS ============ -->

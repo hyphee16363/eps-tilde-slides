@@ -129,6 +129,7 @@ body.pv{overflow:auto;background:#0f1f1c;color:#e9f5f2}body.pv #deck{display:non
 .vlav{position:relative;border-radius:12px;overflow:hidden;line-height:0}.vlav video{width:100%;display:block}
 .vtag{position:absolute;left:10px;top:10px;background:#0f312bcc;color:#fff;font-size:15px;line-height:1.3;padding:3px 9px;border-radius:6px}
 .vinst{font-size:17px;margin:0;color:var(--ink)}
+.mcl{display:grid;grid-template-columns:repeat(3,auto);gap:4px 26px;justify-content:center;font-size:17px;color:var(--mute);margin-bottom:22px}.mcl .katex{font-size:1.05em;color:var(--ink)}
 aside.notes{display:none}
 #help{position:fixed;right:14px;bottom:12px;color:#ffffff55;font:13px var(--s);pointer-events:none}
 @media print{@page{size:1600px 900px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#deck{position:static;transform:none!important;width:1600px;height:auto}
@@ -352,10 +353,11 @@ aside.notes{display:none}
 <!-- ============ 12. SIMPLERENV ============ -->
 <section class="slide" data-title="SimplerEnv">
  <p class="kick">Experiments · simulation</p><h2>Less noise effect → higher success (SimplerEnv)</h2>
- <div style="flex:1;display:flex;flex-direction:column;justify-content:center"><div class="row" style="flex:none;gap:26px;margin-bottom:26px">
-  <div class="card col" style="padding:12px 20px"><span class="sm"><b>M</b>: how big the shift is &nbsp;\(\mathbb{E}_{c,\epsilon}\|y_0(\epsilon,c) - \bar{y}_0(c)\|_F^2\)</span></div>
+ <div style="flex:1;display:flex;flex-direction:column;justify-content:center"><div class="row" style="flex:none;gap:26px;margin-bottom:10px">
+  <div class="card col" style="padding:12px 20px"><span class="sm"><b>M</b>: how big the shift is (noise sensitivity) &nbsp;\(\mathbb{E}_{c,\epsilon}\|y_0(\epsilon,c) - \bar{y}_0(c)\|_F^2\)</span></div>
   <div class="card col" style="padding:12px 20px"><span class="sm"><b>C</b>: same direction across tasks? &nbsp;\(\mathbb{E}_{\epsilon}\mathbb{E}_{c\neq c'}\cos\big(b_c(\epsilon), b_{c'}(\epsilon)\big)\)</span></div>
  </div>
+ <div class="mcl"><span>\(c, c'\): two different scenes (image + instruction)</span><span>\(y_0(\epsilon,c)\): action chunk made from noise \(\epsilon\) in scene \(c\)</span><span>\(\bar{y}_0(c)\): average action over 64 noises</span><span>\(b_c(\epsilon)=y_0(\epsilon,c)-\bar{y}_0(c)\): the shift</span><span>\(\|\cdot\|_F^2\): squared size of the whole \(H\times d\) chunk</span><span>\(\mathbb{E}\): average · \(\cos\): 1 = same direction, 0 = unrelated</span></div>
  <table style="font-size:22.5px">
   <thead><tr><th rowspan="2">Method</th><th class="sp mc" colspan="2">Fractal</th><th class="sp" colspan="4">Google Robot (VM)</th><th class="sp" colspan="4">Google Robot (VA)</th><th class="sp mc" colspan="2">Bridge</th><th class="sp" colspan="5">WidowX</th></tr>
   <tr><th class="sp mc">M↓</th><th class="mc">C↓</th><th class="sp">Coke</th><th>Near</th><th>Drawer</th><th>Avg</th><th class="sp">Coke</th><th>Near</th><th>Drawer</th><th>Avg</th><th class="sp mc">M↓</th><th class="mc">C↓</th><th class="sp">Spoon</th><th>Carrot</th><th>Cube</th><th>Eggpl.</th><th>Avg</th></tr></thead>
@@ -365,7 +367,7 @@ aside.notes{display:none}
    <tr><td>+ AC</td><td class="sp mc">1.72</td><td class="mc">0.50</td><td class="sp">96.3</td><td>78.8</td><td>55.6</td><td>76.9</td><td class="sp">89.9</td><td>77.5</td><td class="b">42.3</td><td class="b">69.9</td><td class="sp mc">1.67</td><td class="mc">0.46</td><td class="sp">75.0</td><td>54.2</td><td>0.0</td><td class="b">83.3</td><td>53.1</td></tr>
    <tr class="us"><td>+ AC + TR (ours)</td><td class="sp mc b">1.53</td><td class="mc b">0.39</td><td class="sp b">98.0</td><td>78.3</td><td class="b">57.9</td><td class="b">78.1</td><td class="sp b">90.4</td><td class="b">77.7</td><td>40.7</td><td>69.6</td><td class="sp mc b">1.49</td><td class="mc b">0.21</td><td class="sp b">83.3</td><td>58.3</td><td>4.2</td><td>79.2</td><td class="b">56.3</td></tr>
   </tbody></table></div>
- <aside class="notes">這邊有兩個指標。M 是每個樣本相對平均動作的偏差大小；C 是同一個雜訊在不同條件下推的方向是否一致，C 接近 1 代表有很強的共同 bias。Baseline 的 C 是 0.87 和 0.95，代表 bias 幾乎完全共用。TR 主要降低 C，AC 主要降低 M，兩個合在一起時兩個指標都最低，平均成功率也最好：VM 加 2.7、VA 加 5.7、WidowX 加 7.3。不過單一任務的結果有些波動，例如 WidowX 的 stack cube 反而下降。</aside>
+ <aside class="notes">這邊有兩個指標，符號在公式下面：c 是一個場景，y0(ε,c) 是在場景 c 用雜訊 ε 產生的動作，y-bar 是同一個場景換 64 個雜訊的平均動作，兩者相減 b 就是雜訊造成的偏移。M 是偏移的平方大小取平均，也就是只換雜訊時動作變化多少，代表對雜訊有多敏感；C 是同一個雜訊在不同條件下推的方向是否一致，C 接近 1 代表有很強的共同 bias。Baseline 的 C 是 0.87 和 0.95，代表 bias 幾乎完全共用。TR 主要降低 C，AC 主要降低 M，兩個合在一起時兩個指標都最低，平均成功率也最好：VM 加 2.7、VA 加 5.7、WidowX 加 7.3。不過單一任務的結果有些波動，例如 WidowX 的 stack cube 反而下降。</aside>
 </section>
 
 <!-- ============ 13. BIAS VIS ============ -->

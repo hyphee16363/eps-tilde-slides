@@ -126,6 +126,9 @@ body.pv{overflow:auto;background:#0f1f1c;color:#e9f5f2}body.pv #deck{display:non
 .mxn{width:200px;font:600 20px/1.35 var(--s);color:var(--deep);opacity:0;transition:opacity .4s}.mxn.on{opacity:1}
 .mxl{display:flex;justify-content:center;gap:22px;font-size:17px;margin-top:8px;color:var(--ink)}.mxl i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
 .mxe{margin:10px 0 0}
+.vlav{position:relative;border-radius:12px;overflow:hidden;line-height:0}.vlav video{width:100%;display:block}
+.vtag{position:absolute;left:10px;top:10px;background:#0f312bcc;color:#fff;font-size:15px;line-height:1.3;padding:3px 9px;border-radius:6px}
+.vinst{font-size:17px;margin:0;color:var(--ink)}
 aside.notes{display:none}
 #help{position:fixed;right:14px;bottom:12px;color:#ffffff55;font:13px var(--s);pointer-events:none}
 @media print{@page{size:1600px 900px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#deck{position:static;transform:none!important;width:1600px;height:auto}
@@ -160,41 +163,43 @@ aside.notes{display:none}
 </section>
 
 <!-- ============ BG-1. WHAT IS A VLA ============ -->
-<section class="slide" data-title="What is a VLA?" style="--sm:22px">
+<section class="slide" data-hook="vla" data-title="What is a VLA?" style="--sm:20px">
  <p class="kick">Background ①</p><h2>What is a Vision-Language-Action model (VLA)?</h2>
- <div class="row" style="gap:40px">
-  <div class="col" style="flex:1.15;justify-content:center;gap:14px">
-   <svg viewBox="0 0 760 400" style="width:100%">
-    <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f6863"/></marker></defs>
-    <g font-family="Google Sans,Arial" font-size="20" text-anchor="middle">
-     <rect x="10" y="20" width="200" height="62" rx="12" fill="#f3f6f5" stroke="#cfdcd8"/><text x="110" y="57">Camera images</text>
-     <rect x="10" y="98" width="200" height="62" rx="12" fill="#f3f6f5" stroke="#cfdcd8"/><text x="110" y="135">Robot state</text>
-     <rect x="10" y="176" width="200" height="62" rx="12" fill="#f3f6f5" stroke="#cfdcd8"/><text x="110" y="204" font-size="17">“Put the fruits</text><text x="110" y="225" font-size="17">in the basket”</text>
-     <path d="M210 51L262 110M210 129L262 129M210 207L262 148" stroke="#4f6863" stroke-width="2" marker-end="url(#ar1)" fill="none"/>
-     <rect x="266" y="78" width="190" height="104" rx="14" fill="#fff" stroke="#0f312b" stroke-width="1.6"/><text x="361" y="122" font-weight="700">VLM backbone</text><text x="361" y="150" font-size="16" fill="#4f6863">(pretrained on web data)</text>
-     <path d="M456 130L506 130" stroke="#4f6863" stroke-width="2" marker-end="url(#ar1)"/>
-     <rect x="510" y="84" width="150" height="92" rx="14" fill="#edfaf7" stroke="#0d8a70" stroke-width="2"/><text x="585" y="124" font-weight="700" fill="#0d8a70">Action</text><text x="585" y="150" font-weight="700" fill="#0d8a70">head</text>
-     <path d="M660 130L700 130L700 250" stroke="#4f6863" stroke-width="2" marker-end="url(#ar1)" fill="none"/>
-     <rect x="560" y="256" width="190" height="64" rx="12" fill="#fff" stroke="#0d8a70" stroke-width="1.5"/><text x="655" y="284" font-size="18">action chunk</text><text x="655" y="306" font-size="16" fill="#4f6863">next H steps</text>
-     <path d="M560 288L430 288" stroke="#4f6863" stroke-width="2" marker-end="url(#ar1)"/>
-     <rect x="290" y="256" width="136" height="64" rx="12" fill="#f3f6f5" stroke="#cfdcd8"/><text x="358" y="295">Robot</text>
-     <path d="M290 288Q110 300 110 244" stroke="#4f6863" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar1)" fill="none"/>
-     <text x="190" y="340" font-size="16" fill="#4f6863">execute → new observation (closed loop)</text>
-    </g>
-   </svg>
-   <p class="sm mute" style="margin:0">Trained by <b>imitation learning</b>: copy what humans did in recorded robot demos.</p>
-  </div>
-  <div class="col" style="flex:.85;gap:16px;justify-content:center">
-   <ul class="sm">
-    <li><b>Input:</b> camera images, robot state, and a text instruction.</li>
-    <li><b>Output:</b> robot motions (arm movement + gripper) for the next \(H\) steps, called an <b>action chunk</b>.</li>
-   </ul>
-   <table style="font-size:19px"><thead><tr><th>How the actions are output</th><th>Examples</th></tr></thead><tbody>
+ <div class="row" style="gap:34px">
+  <div class="col" style="flex:.9;gap:10px;justify-content:center">
+   <div class="vlav"><video src="assets/real/fruit_pi05_ours.mp4" muted playsinline loop preload="auto"></video><span class="vtag">real robot · π<sub>0.5</sub> · 2× speed</span></div>
+   <p class="vinst"><b>Instruction:</b> “Put the fruits in the basket on the left and the tools in the bowl on the right”</p>
+   <table style="font-size:18px"><thead><tr><th>How the actions are output</th><th>Examples</th></tr></thead><tbody>
     <tr><td>As text-like tokens</td><td>RT-2, OpenVLA</td></tr>
     <tr class="us"><td>With a <b>generative model</b> (diffusion / flow)</td><td>π<sub>0</sub>, π<sub>0.5</sub>, GR00T N1.7</td></tr></tbody></table>
   </div>
+  <div class="col" style="flex:1.1;justify-content:center;gap:12px">
+   <svg viewBox="0 0 760 350" style="width:100%">
+    <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f6863"/></marker></defs>
+    <g font-family="Google Sans,Arial" font-size="20" text-anchor="middle">
+     <rect x="10" y="20" width="200" height="62" rx="12" fill="#f3f6f5" stroke="#cfdcd8"/><text x="110" y="57">Camera images</text>
+     <rect x="10" y="98" width="200" height="62" rx="12" fill="#f3f6f5" stroke="#cfdcd8"/><text x="110" y="126">Robot state</text><text x="110" y="148" font-size="15" fill="#4f6863">(joint angles, gripper)</text>
+     <rect x="10" y="176" width="200" height="62" rx="12" fill="#f3f6f5" stroke="#cfdcd8"/><text x="110" y="204" font-size="17">Text instruction</text><text x="110" y="225" font-size="15" fill="#4f6863">“Put the fruits …”</text>
+     <path d="M210 51L262 110M210 129L262 129M210 207L262 148" stroke="#4f6863" stroke-width="2" marker-end="url(#ar1)" fill="none"/>
+     <rect x="266" y="78" width="190" height="104" rx="14" fill="#fff" stroke="#0f312b" stroke-width="1.6"/><text x="361" y="118" font-weight="700">VLM backbone</text><text x="361" y="144" font-size="15" fill="#4f6863">understands scene</text><text x="361" y="163" font-size="15" fill="#4f6863">+ instruction</text>
+     <path d="M456 130L506 130" stroke="#4f6863" stroke-width="2" marker-end="url(#ar1)"/>
+     <rect x="510" y="72" width="170" height="116" rx="14" fill="#edfaf7" stroke="#0d8a70" stroke-width="2"/><text x="595" y="110" font-weight="700" fill="#0d8a70">Action expert</text><text x="595" y="136" font-size="15" fill="#0d8a70">flow matching</text><text x="595" y="155" font-size="15" fill="#0d8a70">noise ε → actions</text><text x="595" y="174" font-size="14" fill="#4f6863">(page 3)</text>
+     <path d="M640 188L640 250" stroke="#4f6863" stroke-width="2" marker-end="url(#ar1)" fill="none"/>
+     <rect x="540" y="256" width="210" height="64" rx="12" fill="#fff" stroke="#0d8a70" stroke-width="1.5"/><text x="645" y="284" font-size="18" font-weight="700">action chunk</text><text x="645" y="306" font-size="15" fill="#4f6863">next H steps (H×d)</text>
+     <path d="M540 288L430 288" stroke="#4f6863" stroke-width="2" marker-end="url(#ar1)"/>
+     <rect x="290" y="256" width="136" height="64" rx="12" fill="#f3f6f5" stroke="#cfdcd8"/><text x="358" y="295">Robot</text>
+     <path d="M290 288Q110 300 110 244" stroke="#4f6863" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar1)" fill="none"/>
+     <text x="190" y="342" font-size="15" fill="#4f6863">execute → new observation (closed loop)</text>
+    </g>
+   </svg>
+   <ul class="sm">
+    <li><b>Input:</b> camera images, robot state, and a text instruction.</li>
+    <li><b>Output:</b> the <b>action expert</b> outputs the arm + gripper motions for the next \(H\) steps: an <b>action chunk</b>.</li>
+    <li>Trained by <b>imitation learning</b>: copy what humans did in recorded robot demos.</li>
+   </ul>
+  </div>
  </div>
- <aside class="notes">在進入論文之前，先補一點背景。VLA 就是 Vision-Language-Action model：輸入是相機影像、機器人狀態和一句語言指令，輸出是機器人的動作。它通常是拿一個預訓練好的 VLM 當 backbone，再接一個 action head，用人類遙控收集的 demonstration 做 imitation learning。現在的 VLA 大多一次預測未來 H 步的 action chunk，執行完再根據新的觀測重新規劃，所以是 closed loop。早期像 RT-2、OpenVLA 是把動作離散成 token 用自回歸生成；比較新的 π0、π0.5、GR00T 則是用 diffusion 或 flow matching 這種連續的生成式 head，原因是 demonstration 本身是多模態的（同一個任務有很多種做法），而且機器人需要平滑、高頻的連續控制。</aside>
+ <aside class="notes">左邊是這篇論文真實機器人實驗的影片（π0.5，2 倍速），任務是把水果放進左邊的籃子、工具放進右邊的碗。右邊是它背後的架構。在進入論文之前，先補一點背景。VLA 就是 Vision-Language-Action model：輸入是相機影像、機器人狀態和一句語言指令，輸出是機器人的動作。它通常是拿一個預訓練好的 VLM 當 backbone，再接一個 action expert（π0.5 和 GR00T 的叫法，也就是一個小的 action head），它用 flow matching 從雜訊產生動作，下一頁會講；action chunk 就是 action expert 每次輸出的東西，用人類遙控收集的 demonstration 做 imitation learning。現在的 VLA 大多一次預測未來 H 步的 action chunk，執行完再根據新的觀測重新規劃，所以是 closed loop。早期像 RT-2、OpenVLA 是把動作離散成 token 用自回歸生成；比較新的 π0、π0.5、GR00T 則是用 diffusion 或 flow matching 這種連續的生成式 head，原因是 demonstration 本身是多模態的（同一個任務有很多種做法），而且機器人需要平滑、高頻的連續控制。</aside>
 </section>
 
 <!-- ============ 3. BACKGROUND ============ -->
@@ -568,6 +573,7 @@ H.method={step(k){const s=document.querySelector('[data-hook=method]'),hl=s.quer
  const R=+x>60;lab.classList.toggle("r",R);Object.assign(lab.style,{left:(R?+x+ +w:x)+"%",top:y+"%",opacity:1});lab.textContent=(i+1)+". "+ss[i].dataset.t}};
 
 /* noise matrix illustration */
+H.vla={enter(s){const v=s.querySelector("video");if(v){v.currentTime=0;v.play().catch(()=>{})}},leave(s){s&&s.querySelector("video")?.pause()}};
 H.matrix=(()=>{let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},g=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.2832*rnd());
  const Hh=10,DN=["x","y","z","roll","pitch","yaw","grip"],d=DN.length;let E,mu;
  for(let t=0;t<200;t++){E=[...Array(d)].map(()=>[...Array(Hh)].map(g));mu=E.map(r=>r.reduce((a,b)=>a+b,0)/Hh);const m=Math.max(...mu.map(Math.abs)),n=Math.min(...mu.map(Math.abs));if(m<.75&&m>.42&&n>.06)break}
